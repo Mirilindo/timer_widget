@@ -57,7 +57,7 @@ traduites automatiquement : vos corrections sont les bienvenues sur GitHub).
 Mise à jour depuis la 1.2 ou avant : l'identifiant du widget a changé, retirez l'ancien Big Timer
 du bureau ou du panneau et ajoutez-le de nouveau (les réglages repartent des nouveaux défauts).
 
-## Changelog — next version
+## Changelog — v1.3.2
 Fixes only.
 - Fixed: Reset, Start, picking a countdown or starting the stopwatch now stops the end sound.
 - Fixed: if your own sound cannot be played (file moved, drive unplugged), the bundled beep
@@ -71,7 +71,7 @@ Fixes only.
   another countdown no longer changes a notification still on screen; the ring is redrawn
   after a theme change while paused.
 
-### Changelog — next version (FR)
+### Changelog — v1.3.2 (FR)
 Corrections seulement.
 - Corrigé : Réinitialiser, Démarrer, choisir un minuteur ou lancer le chronomètre coupe
   maintenant le son de fin.
