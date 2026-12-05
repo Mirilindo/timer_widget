@@ -22,8 +22,8 @@ QtObject {
 
     // Like t() but substitutes %1 (and optionally %2) with values.
     function tr(key, a1, a2) {
-        var s = String(t(key)).replace("%1", a1)
-        if (a2 !== undefined) s = s.replace("%2", a2)
+        var s = String(t(key)).replace("%1", function () { return String(a1) })
+        if (a2 !== undefined) s = s.replace("%2", function () { return String(a2) })
         return s
     }
 }

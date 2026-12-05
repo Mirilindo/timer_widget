@@ -57,6 +57,12 @@ traduites automatiquement : vos corrections sont les bienvenues sur GitHub).
 Mise à jour depuis la 1.2 ou avant : l'identifiant du widget a changé, retirez l'ancien Big Timer
 du bureau ou du panneau et ajoutez-le de nouveau (les réglages repartent des nouveaux défauts).
 
+## Changelog — next version
+- Fixed: a timer name containing “$” was shown wrongly in the end notification.
+
+### Changelog — next version (FR)
+- Corrigé : un nom de minuteur contenant « $ » s'affichait mal dans la notification de fin.
+
 ## Changelog — v1.3.1
 Small improvements and fixes.
 - **Centered tooltip** over the widget (icon or digits).
