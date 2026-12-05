@@ -58,10 +58,33 @@ Mise à jour depuis la 1.2 ou avant : l'identifiant du widget a changé, retirez
 du bureau ou du panneau et ajoutez-le de nouveau (les réglages repartent des nouveaux défauts).
 
 ## Changelog — next version
+Fixes only.
+- Fixed: Reset, Start, picking a countdown or starting the stopwatch now stops the end sound.
+- Fixed: if your own sound cannot be played (file moved, drive unplugged), the bundled beep
+  plays instead of nothing.
+- Fixed: the "Other duration…" window no longer blocks the panels and the desktop while it is
+  open. Escape closes it, Enter confirms.
+- Fixed: a “&” in a countdown name disappeared from the menu.
+- Fixed: with some fonts, the width of the widget changed every second.
 - Fixed: a timer name containing “$” was shown wrongly in the end notification.
+- Smaller fixes: pausing at the very last instant now ends the countdown normally; picking
+  another countdown no longer changes a notification still on screen; the ring is redrawn
+  after a theme change while paused.
 
 ### Changelog — next version (FR)
+Corrections seulement.
+- Corrigé : Réinitialiser, Démarrer, choisir un minuteur ou lancer le chronomètre coupe
+  maintenant le son de fin.
+- Corrigé : si votre son ne peut pas être joué (fichier déplacé, clé débranchée), le bip intégré
+  sonne à la place, au lieu de rien.
+- Corrigé : la fenêtre « Autre durée… » ne bloque plus les panneaux et le bureau tant qu'elle est
+  ouverte. Échap la ferme, Entrée valide.
+- Corrigé : un « & » dans le nom d'un minuteur disparaissait du menu.
+- Corrigé : avec certaines polices, la largeur du widget changeait à chaque seconde.
 - Corrigé : un nom de minuteur contenant « $ » s'affichait mal dans la notification de fin.
+- Petites corrections : une pause au tout dernier instant termine maintenant le minuteur
+  normalement ; choisir un autre minuteur ne modifie plus une notification encore affichée ;
+  l'anneau est redessiné après un changement de thème quand le minuteur est en pause.
 
 ## Changelog — v1.3.1
 Small improvements and fixes.

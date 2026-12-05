@@ -1,9 +1,9 @@
 # Big Timer
 
 A **KDE Plasma 6** countdown timer and stopwatch **with an adjustable font size** — born from
-the fact that the built-in `org.kde.plasma.timer` has no font settings and its digits don't grow.
-Here the font is driven explicitly, so the digits can be as big as you want on the desktop, and
-the time fits the panel it sits in.
+the fact that the built-in `org.kde.plasma.timer` has no font settings. Here you choose the
+font (size, family and color), so the digits can be as big as you want on the desktop, and the
+time fits the panel it sits in.
 
 ![Big Timer](screenshots/widget.png)
 

@@ -74,6 +74,9 @@ PlasmoidItem {
           : root.colorOr(Plasmoid.configuration.fontColor, Kirigami.Theme.textColor)
     readonly property string digitsFamily: Plasmoid.configuration.fontFamily !== ""
         ? Plasmoid.configuration.fontFamily : Kirigami.Theme.defaultFont.family
+    // Same-width digits (OpenType "tnum"), so the text keeps its width every second with
+    // fonts whose digits differ in width (no effect on fonts without this feature).
+    readonly property var digitsFeatures: ({ "tnum": 1 })
 
     Component.onCompleted: {
         root.target = Math.max(1, Plasmoid.configuration.lastDuration)
@@ -113,6 +116,7 @@ PlasmoidItem {
         return root.elapsedMs + (root.running ? (Date.now() - root.runStartTime) : 0)
     }
     function start() {
+        root.stopSound()
         if (root.chrono) {
             root.runStartTime = Date.now()
             root.running = true
@@ -132,8 +136,14 @@ PlasmoidItem {
             root.elapsed = Math.floor(root.elapsedMs / 1000)
             return
         }
-        root.remaining = Math.max(0, Math.ceil((root.endTime - Date.now()) / 1000))
+        var left = Math.max(0, Math.ceil((root.endTime - Date.now()) / 1000))
+        root.remaining = left
         root.running = false
+        // Paused in the last instant, before the clock timer saw the end: finish normally.
+        if (left === 0) {
+            root.endTime = 0
+            root.onFinished()
+        }
     }
     function toggle() {
         if (root.running) root.pause()
@@ -141,6 +151,7 @@ PlasmoidItem {
     }
     // Always the same thing: back to the picked duration (countdown) or to zero (stopwatch).
     function reset() {
+        root.stopSound()
         root.running = false
         root.endTime = 0
         root.total = root.target
@@ -195,20 +206,57 @@ PlasmoidItem {
     }
     function onFinished() {
         var n = Plasmoid.configuration.beepCount
-        if (n > 0) {
-            beep.stop()
-            beep.loops = n
-            beep.play()
+        if (n > 0) root.playEndSound(n)
+        if (Plasmoid.configuration.showNotification) {
+            // Set here, not bound: choosing another duration must not change a notification
+            // that is still shown.
+            doneNotification.title = root.targetName !== ""
+                ? lang.tr("notifTitleNamed", root.targetName)
+                : lang.t("notifTitle")
+            doneNotification.text = root.fmtLong(root.target)
+            doneNotification.sendEvent()
         }
-        if (Plasmoid.configuration.showNotification) doneNotification.sendEvent()
     }
 
-    // End sound: custom file if set, otherwise the bundled beep
+    // ===== End sound =====
+    // The custom file if set, otherwise the bundled beep. If the custom file cannot be
+    // played (missing, unplugged drive, unreadable), the bundled beep plays instead.
+    // Loops still to play if the custom sound fails (0 = no custom sound waiting).
+    property int pendingLoops: 0
+    function stopSound() {
+        root.pendingLoops = 0
+        customSound.stop()
+        bundledBeep.stop()
+    }
+    function playEndSound(n) {
+        root.stopSound()
+        var path = Plasmoid.configuration.customSoundPath
+        if (path === "") {
+            root.playBundled(n)
+            return
+        }
+        root.pendingLoops = n
+        // Reload the file each time: MediaPlayer reports a missing file only once, when it
+        // loads it, and the file may have come back (or gone) since.
+        customSound.source = ""
+        customSound.source = path
+        customSound.loops = n
+        customSound.play()
+    }
+    function playBundled(n) {
+        root.pendingLoops = 0
+        bundledBeep.loops = n
+        bundledBeep.play()
+    }
     MediaPlayer {
-        id: beep
-        source: Plasmoid.configuration.customSoundPath !== ""
-                ? Plasmoid.configuration.customSoundPath
-                : Qt.resolvedUrl("../sounds/freesound_community-beep-6-96243.mp3")
+        id: customSound
+        audioOutput: AudioOutput { }
+        onErrorOccurred: if (root.pendingLoops > 0) root.playBundled(root.pendingLoops)
+        onMediaStatusChanged: if (mediaStatus === MediaPlayer.EndOfMedia) root.pendingLoops = 0
+    }
+    MediaPlayer {
+        id: bundledBeep
+        source: Qt.resolvedUrl("../sounds/freesound_community-beep-6-96243.mp3")
         audioOutput: AudioOutput { }
     }
 
@@ -217,11 +265,6 @@ PlasmoidItem {
         componentName: "plasma_workspace"
         eventId: "notification"
         iconName: "chronometer"
-        // Name in the title (if the duration has one); the body is just the duration.
-        title: root.targetName !== ""
-               ? lang.tr("notifTitleNamed", root.targetName)
-               : lang.t("notifTitle")
-        text: root.fmtLong(root.target)
     }
 
     // Recompute the shown time from the clock while running. The value is derived from
@@ -301,11 +344,13 @@ PlasmoidItem {
         var arr = []
         var list = root.parsePresets()
         for (var i = 0; i < list.length; i++) {
+            if (!list[i]) continue
             var s = parseInt(list[i].s) || 0
             if (s <= 0) continue
             var nm = list[i].n ? String(list[i].n) : ""
-            // "Countdown 15 min [name]"
-            var label = lang.t("modeCountdown") + " " + root.fmtLong(s) + (nm ? " " + nm : "")
+            // "Countdown 15 min [name]". In a menu, "&" marks a keyboard shortcut: "&&" shows it.
+            var label = lang.t("modeCountdown") + " " + root.fmtLong(s)
+                + (nm ? " " + nm.replace(/&/g, "&&") : "")
             var a = actionComponent.createObject(root, { text: label })
             a.triggered.connect((function (ss, nn) {
                 return function () { root.chooseDuration(ss, nn) }
@@ -361,7 +406,8 @@ PlasmoidItem {
         minimumWidth: width
         minimumHeight: height
         flags: Qt.Dialog
-        modality: Qt.ApplicationModal
+        // Not modal: an application-modal window would block the whole plasmashell process
+        // (panels, desktop, other widgets) while it is open.
         title: lang.t("setTimeTitle")
         color: Kirigami.Theme.backgroundColor
 
@@ -372,6 +418,20 @@ PlasmoidItem {
             setTimeWindow.visible = true
             setTimeWindow.raise()
             setTimeWindow.requestActivate()
+            inM.forceActiveFocus()
+        }
+        function accept() {
+            var s = inH.value * 3600 + inM.value * 60 + inS.value
+            if (s > 0) root.chooseDuration(s, "")
+            setTimeWindow.visible = false
+        }
+        Shortcut {
+            sequence: "Escape"
+            onActivated: setTimeWindow.visible = false
+        }
+        Shortcut {
+            sequences: ["Return", "Enter"]
+            onActivated: setTimeWindow.accept()
         }
 
         ColumnLayout {
@@ -403,11 +463,7 @@ PlasmoidItem {
                 }
                 QQC2.Button {
                     text: lang.t("ok")
-                    onClicked: {
-                        var s = inH.value * 3600 + inM.value * 60 + inS.value
-                        if (s > 0) root.chooseDuration(s, "")
-                        setTimeWindow.visible = false
-                    }
+                    onClicked: setTimeWindow.accept()
                 }
             }
         }
@@ -470,6 +526,7 @@ PlasmoidItem {
         id: digits
         text: root.fmt(root.shown)
         font.family: root.digitsFamily
+        font.features: root.digitsFeatures
         color: root.digitsColor
         MouseArea {
             anchors.fill: parent
@@ -622,6 +679,7 @@ PlasmoidItem {
             visible: !compactRoot.iconMode
             text: root.fmt(root.shown)
             font.family: root.digitsFamily
+            font.features: root.digitsFeatures
             color: root.digitsColor
             // Horizontal panel: 60 % of its height (the applet widens to fit the text).
             // Vertical panel: the largest size at which the actual text fits the width, so
@@ -638,6 +696,7 @@ PlasmoidItem {
         TextMetrics {
             id: digitsMetrics
             font.family: root.digitsFamily
+            font.features: root.digitsFeatures
             font.pixelSize: 100
             text: panelDigits.text
         }
@@ -703,6 +762,7 @@ PlasmoidItem {
                 target: compactRoot
                 function onFractionChanged() { ring.requestPaint() }
                 function onArcColorChanged() { ring.requestPaint() }
+                function onTrackColorChanged() { ring.requestPaint() }
             }
             Connections {
                 target: Plasmoid.configuration

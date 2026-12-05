@@ -34,6 +34,7 @@ KCM.SimpleKCM {
         if (!Array.isArray(arr)) arr = []
         var list = []
         for (var i = 0; i < arr.length; i++) {
+            if (!arr[i]) continue
             var s = parseInt(arr[i].s) || 0
             if (s <= 0) continue
             list.push({ "h": Math.floor(s / 3600), "m": Math.floor((s % 3600) / 60),
