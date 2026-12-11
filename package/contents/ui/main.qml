@@ -38,10 +38,17 @@ PlasmoidItem {
     property double endTime: 0
     property string targetName: ""
     // "Until a time" countdown: runs to a clock time (endTime), cannot be paused, and
-    // leaves the picked duration (`target`) alone. Cleared by Reset and by the next Start
-    // (not when it ends: the end notification still needs it). untilEnd = that clock time.
+    // leaves the picked duration (`target`) alone. Cleared by Reset, by the next Start, by
+    // the wheel at rest and by + from 00:00 (not when it ends: the end notification still
+    // needs it). untilEnd = that clock time.
     property bool untilMode: false
     property double untilEnd: 0
+    // Paused by the user (countdown or stopwatch), as opposed to at rest: kept as its own
+    // state, since "time left = picked duration" can also happen during a pause.
+    property bool paused: false
+    // The current countdown was started by the "+1 min" notification button: its end
+    // notification says "1 min", not the picked duration and its name.
+    property bool snoozed: false
 
     // Stopwatch.
     // elapsedMs    = time accumulated by finished run segments (the paused value);
@@ -55,8 +62,8 @@ PlasmoidItem {
     readonly property int shown: root.chrono ? root.elapsed : root.remaining
     // Something has happened since the last reset (drives the compact ring/bar).
     readonly property bool active: root.chrono
-        ? (root.running || root.elapsed > 0)
-        : (root.running || (root.target > 0 && root.remaining !== root.target))
+        ? (root.running || root.paused || root.elapsed > 0)
+        : (root.running || root.paused || (root.target > 0 && root.remaining !== root.target))
 
     // Warning color: when the remaining time is <= warnPercent % of the total (and > 0).
     readonly property bool warnActive: !root.chrono
@@ -98,7 +105,8 @@ PlasmoidItem {
     // The widget cannot tell a short restart from a logout or a reboot, so:
     //  - a countdown still running resumes; one that ended meanwhile goes back to its
     //    duration WITHOUT a sound, with a silent notification saying when it ended;
-    //  - a stopwatch resumes (the time away counts), unless it started over 12 h ago;
+    //  - a running stopwatch resumes (the time away counts), unless it would then show
+    //    12 h or more (counted on the time shown, pauses excluded): it is reset;
     //  - a paused countdown or stopwatch stays paused at the same time.
     readonly property double maxStopwatchResumeMs: 12 * 3600 * 1000
     // Written on each start / pause / reset / time change, never every second. Reads the
@@ -113,9 +121,7 @@ PlasmoidItem {
         } else {
             // 3 = running "until a time" (cannot be paused after the restart either).
             if (root.running) { st = root.untilMode ? 3 : 1; stamp = root.endTime }
-            else if (root.remaining > 0 && root.remaining !== root.target) {
-                st = 2; stamp = root.remaining
-            }
+            else if (root.paused && root.remaining > 0) { st = 2; stamp = root.remaining }
         }
         if (Plasmoid.configuration.runState !== st) Plasmoid.configuration.runState = st
         if (Plasmoid.configuration.runStamp !== stamp) Plasmoid.configuration.runStamp = stamp
@@ -136,6 +142,7 @@ PlasmoidItem {
             if (st === 2) {
                 root.elapsedMs = stamp
                 root.elapsed = Math.floor(stamp / 1000)
+                root.paused = true
                 return
             }
         } else {
@@ -156,6 +163,7 @@ PlasmoidItem {
             } else if (st === 2) {
                 root.remaining = Math.min(Math.round(stamp), root.maxSeconds)
                 root.total = Math.max(root.target, root.remaining)
+                root.paused = true
                 return
             }
         }
@@ -224,6 +232,7 @@ PlasmoidItem {
         // After an "until" countdown (ended or stopped at zero), Start runs the picked
         // duration again.
         root.untilMode = false
+        root.paused = false
         if (root.chrono) {
             root.runStartTime = Date.now()
             root.running = true
@@ -231,6 +240,8 @@ PlasmoidItem {
             return
         }
         if (root.remaining <= 0) {
+            // A new run of the picked duration (not a resume).
+            root.snoozed = false
             root.total = root.target
             root.remaining = root.target
         }
@@ -242,6 +253,7 @@ PlasmoidItem {
         if (root.chrono) {
             root.elapsedMs = root.liveElapsedMs()
             root.running = false
+            root.paused = true
             root.elapsed = Math.floor(root.elapsedMs / 1000)
             root.saveRunState()
             return
@@ -249,6 +261,7 @@ PlasmoidItem {
         var left = Math.max(0, Math.ceil((root.endTime - Date.now()) / 1000))
         root.remaining = left
         root.running = false
+        root.paused = left > 0
         // Paused in the last instant, before the clock timer saw the end: finish normally.
         if (left === 0) {
             root.endTime = 0
@@ -268,6 +281,8 @@ PlasmoidItem {
         root.stopSound()
         root.running = false
         root.untilMode = false
+        root.paused = false
+        root.snoozed = false
         root.endTime = 0
         root.total = root.target
         root.remaining = root.target
@@ -322,10 +337,23 @@ PlasmoidItem {
             ? Math.max(0, Math.ceil((root.endTime - Date.now()) / 1000))
             : root.remaining
         var v = Math.max(0, base + delta)
+        // Changing the time stops the end sound, like the wheel, Start and Reset.
+        root.stopSound()
+        // From 00:00 (stopped), + starts a new run of that time, like the "+1 min"
+        // notification button: full ring, and its end notification says that time, not
+        // the picked duration (Reset still goes back to the picked duration).
+        if (!root.running && base <= 0 && v > 0) {
+            root.total = v
+            root.snoozed = true
+            root.untilMode = false
+        }
         root.remaining = v
         // Keep the ring/progress consistent if we went above the run's total (the picked
         // duration itself is left alone, so Reset still goes back to it).
         if (v > root.total) root.total = v
+        // Stopped: time changed by hand is kept like a pause (Reset goes back to the picked
+        // duration, the wheel changes the time left); back at zero, it is at rest again.
+        if (!root.running) root.paused = v > 0
         if (root.running) {
             if (v <= 0) {
                 // Reached zero by removing time: stop silently (no beep/notification).
@@ -350,23 +378,30 @@ PlasmoidItem {
     readonly property int maxSeconds: 99 * 3600 + 59 * 60 + 59
     function wheelChange(unit, steps) {
         if (!root.wheelEnabled) return
-        // At rest on the picked duration (or finished): the wheel changes the duration
-        // itself. Paused: like the +/- buttons, only the time left changes.
-        var atRest = root.remaining === root.target || root.remaining <= 0
-        var base = atRest ? root.target : root.remaining
+        // At rest (or finished): the wheel changes the picked duration itself. Paused: like
+        // the +/- buttons, only the time left changes, even if it comes back to the picked
+        // duration on the way.
+        var atRest = !root.paused || root.remaining <= 0
+        // The wheel changes what is shown: at 00:00 (finished, or brought to zero with -),
+        // it starts from zero, not from the picked duration that is not on screen.
+        var base = root.remaining <= 0 ? 0 : atRest ? root.target : root.remaining
         // A notch that would leave the range is refused, not capped: from 03:32, -10 min
         // leaves 03:32 as it is (capping to 00:01 was confusing in tests).
         var sign = steps > 0 ? 1 : -1
         while (steps !== 0 && (base + unit * steps < 1 || base + unit * steps > root.maxSeconds))
             steps -= sign
         if (steps === 0) return
+        // Changing the time stops the end sound, like Start and Reset.
+        root.stopSound()
         var v = base + unit * steps
         if (atRest) {
             root.target = v
             root.total = v
             root.remaining = v
-            // The duration no longer matches a named timer.
+            // The duration no longer matches a named timer, nor a "+1 min" or "until" run.
             root.targetName = ""
+            root.snoozed = false
+            root.untilMode = false
             saveDurationTimer.restart()
         } else {
             root.remaining = v
@@ -390,12 +425,14 @@ PlasmoidItem {
         if (Plasmoid.configuration.showNotification) {
             // Set here, not bound: choosing another duration must not change a notification
             // that is still shown.
-            doneNotification.title = root.targetName !== "" && !root.untilMode
+            // The picked duration's name only for a run of that duration (not "until a
+            // time", not "+1 min").
+            doneNotification.title = root.targetName !== "" && !root.untilMode && !root.snoozed
                 ? lang.tr("notifTitleNamed", root.targetName)
                 : lang.t("notifTitle")
             doneNotification.text = root.untilMode
                 ? lang.tr("untilAt", root.fmtClock(root.untilEnd))
-                : root.fmtLong(root.target)
+                : root.snoozed ? root.fmtLong(root.total) : root.fmtLong(root.target)
             doneNotification.sendEvent()
         }
     }
@@ -447,8 +484,9 @@ PlasmoidItem {
         componentName: "plasma_workspace"
         eventId: "notification"
         iconName: "chronometer"
-        // Buttons in the end notification. They do nothing if something is already running
-        // (an old notification must not change a countdown or stopwatch started since).
+        // Buttons in the end notification. They do nothing if a countdown is running or
+        // paused, nor in stopwatch mode (an old notification must not change what was
+        // started since).
         actions: [
             NotificationAction {
                 label: "+" + root.fmtLong(60)
@@ -463,14 +501,15 @@ PlasmoidItem {
     // "+1 min": a one-minute countdown, started at once. Reset still goes back to the
     // picked duration.
     function snoozeOneMinute() {
-        if (root.running || root.chrono) return
+        if (root.running || root.paused || root.chrono) return
         root.total = 60
         root.remaining = 60
         root.start()
+        root.snoozed = true
     }
     // "Restart": the picked duration again, from the start.
     function restartCountdown() {
-        if (root.running || root.chrono) return
+        if (root.running || root.paused || root.chrono) return
         root.reset()
         root.start()
     }
@@ -630,10 +669,17 @@ PlasmoidItem {
         // false = a duration (h min s); true = a clock time (hh : mm) to count down to.
         property bool until: false
 
+        // Sets a box's value and makes it redraw its text even if the value is unchanged:
+        // the box only reformats on a value change, and the minutes are written "05" for a
+        // clock time but "5" for a duration (tested offscreen: "0" stayed "0" otherwise).
+        function setBox(box, v) {
+            box.value = v === box.from ? box.from + 1 : box.from
+            box.value = v
+        }
         function openWith(sec) {
             setTimeWindow.until = false
             inH.value = Math.floor(sec / 3600)
-            inM.value = Math.floor((sec % 3600) / 60)
+            setTimeWindow.setBox(inM, Math.floor((sec % 3600) / 60))
             inS.value = sec % 60
             setTimeWindow.visible = true
             setTimeWindow.raise()
@@ -647,7 +693,7 @@ PlasmoidItem {
             var m = Math.ceil(d.getMinutes() / 5) * 5
             if (m >= 60) { d = new Date(d.getTime() + (60 - d.getMinutes()) * 60 * 1000); m = 0 }
             inH.value = d.getHours()
-            inM.value = m
+            setTimeWindow.setBox(inM, m)
             setTimeWindow.visible = true
             setTimeWindow.raise()
             setTimeWindow.requestActivate()
@@ -1025,7 +1071,14 @@ PlasmoidItem {
     // wheel changes its digits.
     toolTipSubText: root.fmt(root.shown)
         + (root.running && !root.chrono ? "\n" + lang.tr("endsAt", root.fmtClock(root.endTime)) : "")
-        + (root.wheelEnabled ? "\n" + lang.t("wheelHint") : "")
+        + (root.wheelHintShown ? "\n" + lang.t("wheelHint") : "")
+    // Plasma shows this tooltip over the panel applet only (none on the desktop, checked by
+    // hand). There, the wheel only works in a horizontal panel that shows the time (same
+    // rule as the compact view: panelDisplay 0, or 1 once started).
+    readonly property bool wheelHintShown: root.wheelEnabled
+        && Plasmoid.formFactor === PlasmaCore.Types.Horizontal
+        && (Plasmoid.configuration.panelDisplay === 0
+            || (Plasmoid.configuration.panelDisplay === 1 && root.active))
     // Custom tooltip content so both lines are centered (Plasma's default one is
     // left-aligned). The two texts above are kept for accessibility.
     toolTipItem: Item {

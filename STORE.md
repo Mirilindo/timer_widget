@@ -27,8 +27,8 @@ Features:
 - Right-click menu: your countdowns in plain words ("Countdown 15 min"), any other duration,
   a countdown to a clock time ("Until a time…"), and "Start stopwatch"
 - Countdown editor (hh:mm:ss, optional names, reordering)
-- Remembers the mode and the last chosen duration, and keeps a running countdown or stopwatch
-  when Plasma restarts
+- Remembers the mode and the last chosen duration, and keeps a running or paused countdown or
+  stopwatch when Plasma restarts
 - In a panel: the time, the icon with a progress ring or bar, or the icon while idle and the
   time once started
 - Four button layouts, optional text, adjustable size, optional +/− buttons
@@ -54,7 +54,8 @@ sur les chiffres à l'arrêt ; police réglable ; Démarrer/Pause/Réinitialiser
 minuteur à l'arrêt pour le changer (de 1 s à 10 h) ; menu clic droit avec vos minuteurs en clair
 (« Minuteur 15 min »), une durée libre, un décompte jusqu'à une heure (« Jusqu'à une heure… ») et
 « Lancer le chronomètre » ; éditeur de durées hh:mm:ss avec noms et ordre ; mémorise le mode et la
-dernière durée, et garde un minuteur ou un chronomètre en marche quand Plasma redémarre ; dans un
+dernière durée, et garde un minuteur ou un chronomètre en marche ou en pause quand Plasma
+redémarre ; dans un
 panneau : le temps, l'icône avec un anneau ou une barre de progression, ou l'icône au repos puis le
 temps une fois lancé ; quatre dispositions de boutons, texte et taille réglables, boutons +/− en
 option ; couleur d'alerte en fin de minuteur ; son de fin personnalisable + notification avec
@@ -66,18 +67,19 @@ du bureau ou du panneau et ajoutez-le de nouveau (les réglages repartent des no
 
 ## Changelog — next version
 - New: on a stopped countdown, scroll on a digit to change it (from 1 s up to 10 h). Works on
-  the desktop, in the popup, and in a horizontal panel that shows the time; the tooltip says
-  so. It can be turned off on the *Buttons* page.
+  the desktop, in the popup, and in a horizontal panel that shows the time; in the panel, the
+  tooltip says so. It can be turned off on the *Buttons* page.
 - New: a running or paused countdown or stopwatch is kept when Plasma restarts. A countdown
   that ended while Plasma was not running goes back to its duration without a sound (the
-  notification, if enabled, says when it ended). A running stopwatch started more than
-  12 hours earlier is reset.
+  notification, if enabled, says when it ended). A running stopwatch that would then
+  show 12 hours or more is reset.
 - New: a middle click on the widget starts or pauses it (it can be turned off on the
   *Buttons* page).
 - Fixed: on the desktop, a middle click on the widget pasted the selection as a new note.
 - New: "Until a time…" in the menu: a countdown to a clock time (15:00), started at once. It
   cannot be paused; Reset goes back to your usual duration.
-- New: the end notification has two buttons, "+1 min" and "Restart".
+- New: the end notification has two buttons, "+1 min" and "Restart" (they do nothing while a
+  countdown is running or paused, nor in stopwatch mode).
 - New: while a countdown runs, the tooltip says when it ends.
 - Changed: on the desktop, the digits are always shown as hh:mm:ss, so the widget no longer
   grows to the right when the time goes past one hour.
@@ -88,11 +90,11 @@ du bureau ou du panneau et ajoutez-le de nouveau (les réglages repartent des no
 ### Changelog — next version (FR)
 - Nouveau : sur un minuteur à l'arrêt, la molette sur un chiffre le change (de 1 s à 10 h).
   Sur le bureau, dans la bulle, et dans un panneau horizontal qui affiche le temps ;
-  l'infobulle l'indique. Désactivable dans la page *Buttons*.
+  dans le panneau, l'infobulle l'indique. Désactivable dans la page *Buttons*.
 - Nouveau : un minuteur ou un chronomètre en marche ou en pause est gardé quand Plasma
   redémarre. Un minuteur terminé pendant que Plasma était arrêté revient à sa durée sans son
   (la notification, si elle est activée, dit quand il s'est terminé). Un chronomètre en marche
-  lancé il y a plus de 12 heures est remis à zéro.
+  qui afficherait alors 12 heures ou plus est remis à zéro.
 - Nouveau : un clic milieu sur le widget le démarre ou le met en pause (désactivable dans la
   page *Buttons*).
 - Corrigé : sur le bureau, un clic milieu sur le widget collait la sélection dans une nouvelle
@@ -100,7 +102,8 @@ du bureau ou du panneau et ajoutez-le de nouveau (les réglages repartent des no
 - Nouveau : « Jusqu'à une heure… » dans le menu : un décompte jusqu'à une heure de la journée
   (15:00), lancé aussitôt. Il ne peut pas être mis en pause ; Réinitialiser revient à votre
   durée habituelle.
-- Nouveau : la notification de fin a deux boutons, « +1 min » et « Relancer ».
+- Nouveau : la notification de fin a deux boutons, « +1 min » et « Relancer » (sans effet si un
+  minuteur est en marche ou en pause, ni en mode chronomètre).
 - Nouveau : pendant un décompte, l'infobulle indique l'heure de fin.
 - Modifié : sur le bureau, les chiffres sont toujours affichés en hh:mm:ss, pour que le widget
   ne grandisse plus vers la droite quand le temps passe une heure.

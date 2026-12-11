@@ -133,7 +133,7 @@
     <!-- Running or paused state, so it survives a Plasma restart. Written only on
          start / pause / reset / time changes, never every second. -->
     <entry name="runState" type="Int">
-      <label>0 = stopped, 1 = running, 2 = paused</label>
+      <label>0 = stopped, 1 = running, 2 = paused, 3 = running "until a time"</label>
       <default>0</default>
     </entry>
     <entry name="runStamp" type="Double">
