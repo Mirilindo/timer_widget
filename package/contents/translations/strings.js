@@ -71,7 +71,10 @@ var data = {
         "untilTime": "Until a time…",
         "untilTitle": "Count down to a time",
         "untilAt": "Until %1",
-        "endsAt": "Ends at %1"
+        "endsAt": "Ends at %1",
+        "wheelHint": "Scroll on a digit to change it",
+        "mouseWheel": "Mouse wheel:",
+        "wheelOption": "Change the digit under the pointer"
     },
     "fr": {
         "start": "Démarrer",
@@ -136,7 +139,10 @@ var data = {
         "untilTime": "Jusqu'à une heure…",
         "untilTitle": "Décompte jusqu'à une heure",
         "untilAt": "Jusqu'à %1",
-        "endsAt": "Fin à %1"
+        "endsAt": "Fin à %1",
+        "wheelHint": "Molette sur un chiffre pour le changer",
+        "mouseWheel": "Molette :",
+        "wheelOption": "Changer le chiffre sous le pointeur"
     },
     "es": {
         "start": "Iniciar",
@@ -180,6 +186,7 @@ var data = {
         "quickStep": "Paso (segundos):",
         "notifTitle": "Temporizador finalizado",
         "notifTitleNamed": "«%1» terminado",
+        "endedAt": "Terminó a las %1, mientras Plasma no estaba en ejecución",
         "modeCountdown": "Cuenta atrás",
         "modeStopwatch": "Cronómetro",
         "startStopwatch": "Iniciar cronómetro",
@@ -194,7 +201,16 @@ var data = {
         "layoutBelow": "Debajo del tiempo",
         "layoutAbove": "Encima del tiempo",
         "layoutNone": "Sin botones",
-        "plusMinus": "Botones +/− (cuenta atrás):"
+        "plusMinus": "Botones +/− (cuenta atrás):",
+        "middleClick": "Clic central:",
+        "restart": "Volver a empezar",
+        "untilTime": "Hasta una hora…",
+        "untilTitle": "Cuenta atrás hasta una hora",
+        "untilAt": "Hasta las %1",
+        "endsAt": "Termina a las %1",
+        "wheelHint": "Usa la rueda sobre una cifra para cambiarla",
+        "mouseWheel": "Rueda del ratón:",
+        "wheelOption": "Cambiar la cifra bajo el puntero"
     },
     "de": {
         "start": "Start",
@@ -238,6 +254,7 @@ var data = {
         "quickStep": "Schritt (Sekunden):",
         "notifTitle": "Timer abgelaufen",
         "notifTitleNamed": "„%1“ beendet",
+        "endedAt": "Um %1 beendet, während Plasma nicht lief",
         "modeCountdown": "Countdown",
         "modeStopwatch": "Stoppuhr",
         "startStopwatch": "Stoppuhr starten",
@@ -252,7 +269,16 @@ var data = {
         "layoutBelow": "Unter der Zeit",
         "layoutAbove": "Über der Zeit",
         "layoutNone": "Keine Schaltflächen",
-        "plusMinus": "+/−-Schaltflächen (Countdown):"
+        "plusMinus": "+/−-Schaltflächen (Countdown):",
+        "middleClick": "Mittelklick:",
+        "restart": "Neu starten",
+        "untilTime": "Bis zu einer Uhrzeit…",
+        "untilTitle": "Countdown bis zu einer Uhrzeit",
+        "untilAt": "Bis %1",
+        "endsAt": "Endet um %1",
+        "wheelHint": "Mausrad über einer Ziffer ändert sie",
+        "mouseWheel": "Mausrad:",
+        "wheelOption": "Ziffer unter dem Zeiger ändern"
     },
     "pt": {
         "start": "Iniciar",
@@ -296,6 +322,7 @@ var data = {
         "quickStep": "Passo (segundos):",
         "notifTitle": "Temporizador terminado",
         "notifTitleNamed": "«%1» terminado",
+        "endedAt": "Terminou às %1, enquanto o Plasma não estava em execução",
         "modeCountdown": "Contagem decrescente",
         "modeStopwatch": "Cronómetro",
         "startStopwatch": "Iniciar cronómetro",
@@ -310,7 +337,16 @@ var data = {
         "layoutBelow": "Abaixo do tempo",
         "layoutAbove": "Acima do tempo",
         "layoutNone": "Sem botões",
-        "plusMinus": "Botões +/− (contagem decrescente):"
+        "plusMinus": "Botões +/− (contagem decrescente):",
+        "middleClick": "Clique do meio:",
+        "restart": "Recomeçar",
+        "untilTime": "Até uma hora…",
+        "untilTitle": "Contagem decrescente até uma hora",
+        "untilAt": "Até às %1",
+        "endsAt": "Termina às %1",
+        "wheelHint": "Use a roda do rato sobre um algarismo para o alterar",
+        "mouseWheel": "Roda do rato:",
+        "wheelOption": "Alterar o algarismo sob o ponteiro"
     },
     "it": {
         "start": "Avvia",
@@ -354,6 +390,7 @@ var data = {
         "quickStep": "Passo (secondi):",
         "notifTitle": "Timer terminato",
         "notifTitleNamed": "«%1» terminato",
+        "endedAt": "Terminato alle %1, mentre Plasma non era in esecuzione",
         "modeCountdown": "Conto alla rovescia",
         "modeStopwatch": "Cronometro",
         "startStopwatch": "Avvia il cronometro",
@@ -368,7 +405,16 @@ var data = {
         "layoutBelow": "Sotto il tempo",
         "layoutAbove": "Sopra il tempo",
         "layoutNone": "Nessun pulsante",
-        "plusMinus": "Pulsanti +/− (conto alla rovescia):"
+        "plusMinus": "Pulsanti +/− (conto alla rovescia):",
+        "middleClick": "Clic centrale:",
+        "restart": "Ricomincia",
+        "untilTime": "Fino a un orario…",
+        "untilTitle": "Conto alla rovescia fino a un orario",
+        "untilAt": "Fino alle %1",
+        "endsAt": "Termina alle %1",
+        "wheelHint": "Usa la rotellina su una cifra per cambiarla",
+        "mouseWheel": "Rotellina:",
+        "wheelOption": "Cambia la cifra sotto il puntatore"
     },
     "nl": {
         "start": "Starten",
@@ -412,6 +458,7 @@ var data = {
         "quickStep": "Stap (seconden):",
         "notifTitle": "Timer voltooid",
         "notifTitleNamed": "“%1” voltooid",
+        "endedAt": "Afgelopen om %1, terwijl Plasma niet draaide",
         "modeCountdown": "Aftellen",
         "modeStopwatch": "Stopwatch",
         "startStopwatch": "Stopwatch starten",
@@ -426,7 +473,16 @@ var data = {
         "layoutBelow": "Onder de tijd",
         "layoutAbove": "Boven de tijd",
         "layoutNone": "Geen knoppen",
-        "plusMinus": "+/−-knoppen (aftellen):"
+        "plusMinus": "+/−-knoppen (aftellen):",
+        "middleClick": "Middelklik:",
+        "restart": "Opnieuw starten",
+        "untilTime": "Tot een tijdstip…",
+        "untilTitle": "Aftellen tot een tijdstip",
+        "untilAt": "Tot %1",
+        "endsAt": "Eindigt om %1",
+        "wheelHint": "Scroll op een cijfer om het te wijzigen",
+        "mouseWheel": "Muiswiel:",
+        "wheelOption": "Het cijfer onder de aanwijzer wijzigen"
     },
     "pl": {
         "start": "Start",
@@ -470,6 +526,7 @@ var data = {
         "quickStep": "Krok (sekundy):",
         "notifTitle": "Minutnik zakończony",
         "notifTitleNamed": "„%1” zakończone",
+        "endedAt": "Zakończono o %1, gdy Plasma nie działała",
         "modeCountdown": "Odliczanie",
         "modeStopwatch": "Stoper",
         "startStopwatch": "Uruchom stoper",
@@ -484,7 +541,16 @@ var data = {
         "layoutBelow": "Pod czasem",
         "layoutAbove": "Nad czasem",
         "layoutNone": "Bez przycisków",
-        "plusMinus": "Przyciski +/− (odliczanie):"
+        "plusMinus": "Przyciski +/− (odliczanie):",
+        "middleClick": "Środkowy przycisk myszy:",
+        "restart": "Uruchom ponownie",
+        "untilTime": "Do godziny…",
+        "untilTitle": "Odliczanie do godziny",
+        "untilAt": "Do %1",
+        "endsAt": "Koniec o %1",
+        "wheelHint": "Przewiń kółkiem nad cyfrą, aby ją zmienić",
+        "mouseWheel": "Kółko myszy:",
+        "wheelOption": "Zmień cyfrę pod wskaźnikiem"
     },
     "ru": {
         "start": "Старт",
@@ -528,6 +594,7 @@ var data = {
         "quickStep": "Шаг (секунды):",
         "notifTitle": "Таймер завершён",
         "notifTitleNamed": "«%1» завершён",
+        "endedAt": "Завершён в %1, когда Plasma не работала",
         "modeCountdown": "Обратный отсчёт",
         "modeStopwatch": "Секундомер",
         "startStopwatch": "Запустить секундомер",
@@ -542,7 +609,16 @@ var data = {
         "layoutBelow": "Под временем",
         "layoutAbove": "Над временем",
         "layoutNone": "Без кнопок",
-        "plusMinus": "Кнопки +/− (обратный отсчёт):"
+        "plusMinus": "Кнопки +/− (обратный отсчёт):",
+        "middleClick": "Средний щелчок:",
+        "restart": "Перезапустить",
+        "untilTime": "До времени…",
+        "untilTitle": "Обратный отсчёт до времени",
+        "untilAt": "До %1",
+        "endsAt": "Окончание в %1",
+        "wheelHint": "Прокрутите колесо над цифрой, чтобы изменить её",
+        "mouseWheel": "Колесо мыши:",
+        "wheelOption": "Изменять цифру под указателем"
     },
     "uk": {
         "start": "Старт",
@@ -586,6 +662,7 @@ var data = {
         "quickStep": "Крок (секунди):",
         "notifTitle": "Таймер завершено",
         "notifTitleNamed": "«%1» завершено",
+        "endedAt": "Завершено о %1, коли Plasma не працювала",
         "modeCountdown": "Зворотний відлік",
         "modeStopwatch": "Секундомір",
         "startStopwatch": "Запустити секундомір",
@@ -600,7 +677,16 @@ var data = {
         "layoutBelow": "Під часом",
         "layoutAbove": "Над часом",
         "layoutNone": "Без кнопок",
-        "plusMinus": "Кнопки +/− (зворотний відлік):"
+        "plusMinus": "Кнопки +/− (зворотний відлік):",
+        "middleClick": "Середній клік:",
+        "restart": "Перезапустити",
+        "untilTime": "До певного часу…",
+        "untilTitle": "Зворотний відлік до певного часу",
+        "untilAt": "До %1",
+        "endsAt": "Закінчення о %1",
+        "wheelHint": "Прокрутіть коліщатко над цифрою, щоб змінити її",
+        "mouseWheel": "Коліщатко миші:",
+        "wheelOption": "Змінювати цифру під вказівником"
     },
     "sv": {
         "start": "Starta",
@@ -644,6 +730,7 @@ var data = {
         "quickStep": "Steg (sekunder):",
         "notifTitle": "Timern är klar",
         "notifTitleNamed": "”%1” klar",
+        "endedAt": "Klar kl. %1, medan Plasma inte körde",
         "modeCountdown": "Nedräkning",
         "modeStopwatch": "Tidtagarur",
         "startStopwatch": "Starta tidtagarur",
@@ -658,7 +745,16 @@ var data = {
         "layoutBelow": "Under tiden",
         "layoutAbove": "Ovanför tiden",
         "layoutNone": "Inga knappar",
-        "plusMinus": "+/−-knappar (nedräkning):"
+        "plusMinus": "+/−-knappar (nedräkning):",
+        "middleClick": "Mittenklick:",
+        "restart": "Starta om",
+        "untilTime": "Till en tidpunkt…",
+        "untilTitle": "Nedräkning till en tidpunkt",
+        "untilAt": "Till %1",
+        "endsAt": "Slutar kl. %1",
+        "wheelHint": "Scrolla på en siffra för att ändra den",
+        "mouseWheel": "Mushjul:",
+        "wheelOption": "Ändra siffran under pekaren"
     },
     "da": {
         "start": "Start",
@@ -702,6 +798,7 @@ var data = {
         "quickStep": "Trin (sekunder):",
         "notifTitle": "Timer afsluttet",
         "notifTitleNamed": "“%1” er slut",
+        "endedAt": "Sluttede kl. %1, mens Plasma ikke kørte",
         "modeCountdown": "Nedtælling",
         "modeStopwatch": "Stopur",
         "startStopwatch": "Start stopur",
@@ -716,7 +813,16 @@ var data = {
         "layoutBelow": "Under tiden",
         "layoutAbove": "Over tiden",
         "layoutNone": "Ingen knapper",
-        "plusMinus": "+/−-knapper (nedtælling):"
+        "plusMinus": "+/−-knapper (nedtælling):",
+        "middleClick": "Midterklik:",
+        "restart": "Start forfra",
+        "untilTime": "Indtil et klokkeslæt…",
+        "untilTitle": "Nedtælling til et klokkeslæt",
+        "untilAt": "Indtil %1",
+        "endsAt": "Slutter kl. %1",
+        "wheelHint": "Rul på et ciffer for at ændre det",
+        "mouseWheel": "Musehjul:",
+        "wheelOption": "Skift cifferet under markøren"
     },
     "fi": {
         "start": "Aloita",
@@ -760,6 +866,7 @@ var data = {
         "quickStep": "Askel (sekuntia):",
         "notifTitle": "Ajastin valmis",
         "notifTitleNamed": "”%1” valmis",
+        "endedAt": "Päättyi klo %1, kun Plasma ei ollut käynnissä",
         "modeCountdown": "Lähtölaskenta",
         "modeStopwatch": "Sekuntikello",
         "startStopwatch": "Käynnistä sekuntikello",
@@ -774,7 +881,16 @@ var data = {
         "layoutBelow": "Ajan alla",
         "layoutAbove": "Ajan yläpuolella",
         "layoutNone": "Ei painikkeita",
-        "plusMinus": "+/−-painikkeet (lähtölaskenta):"
+        "plusMinus": "+/−-painikkeet (lähtölaskenta):",
+        "middleClick": "Keskipainikkeen napsautus:",
+        "restart": "Aloita alusta",
+        "untilTime": "Kellonaikaan asti…",
+        "untilTitle": "Lähtölaskenta kellonaikaan",
+        "untilAt": "Klo %1 asti",
+        "endsAt": "Päättyy klo %1",
+        "wheelHint": "Vieritä numeron päällä muuttaaksesi sitä",
+        "mouseWheel": "Hiiren rulla:",
+        "wheelOption": "Muuta osoittimen alla olevaa numeroa"
     },
     "el": {
         "start": "Έναρξη",
@@ -818,6 +934,7 @@ var data = {
         "quickStep": "Βήμα (δευτερόλεπτα):",
         "notifTitle": "Το χρονόμετρο ολοκληρώθηκε",
         "notifTitleNamed": "«%1» ολοκληρώθηκε",
+        "endedAt": "Ολοκληρώθηκε στις %1, ενώ το Plasma δεν εκτελούνταν",
         "modeCountdown": "Αντίστροφη μέτρηση",
         "modeStopwatch": "Χρονόμετρο",
         "startStopwatch": "Έναρξη χρονομέτρου",
@@ -832,7 +949,16 @@ var data = {
         "layoutBelow": "Κάτω από τον χρόνο",
         "layoutAbove": "Πάνω από τον χρόνο",
         "layoutNone": "Χωρίς κουμπιά",
-        "plusMinus": "Κουμπιά +/− (αντίστροφη μέτρηση):"
+        "plusMinus": "Κουμπιά +/− (αντίστροφη μέτρηση):",
+        "middleClick": "Μεσαίο κλικ:",
+        "restart": "Επανεκκίνηση",
+        "untilTime": "Έως μια ώρα…",
+        "untilTitle": "Αντίστροφη μέτρηση έως μια ώρα",
+        "untilAt": "Έως τις %1",
+        "endsAt": "Λήγει στις %1",
+        "wheelHint": "Κύλιση πάνω σε ένα ψηφίο για να το αλλάξετε",
+        "mouseWheel": "Ροδέλα ποντικιού:",
+        "wheelOption": "Αλλαγή του ψηφίου κάτω από τον δείκτη"
     },
     "cs": {
         "start": "Spustit",
@@ -876,6 +1002,7 @@ var data = {
         "quickStep": "Krok (sekundy):",
         "notifTitle": "Časovač dokončen",
         "notifTitleNamed": "„%1“ skončil",
+        "endedAt": "Skončil v %1, když Plasma neběžela",
         "modeCountdown": "Odpočet",
         "modeStopwatch": "Stopky",
         "startStopwatch": "Spustit stopky",
@@ -890,7 +1017,16 @@ var data = {
         "layoutBelow": "Pod časem",
         "layoutAbove": "Nad časem",
         "layoutNone": "Bez tlačítek",
-        "plusMinus": "Tlačítka +/− (odpočet):"
+        "plusMinus": "Tlačítka +/− (odpočet):",
+        "middleClick": "Prostřední tlačítko:",
+        "restart": "Spustit znovu",
+        "untilTime": "Do určitého času…",
+        "untilTitle": "Odpočet do určitého času",
+        "untilAt": "Do %1",
+        "endsAt": "Konec v %1",
+        "wheelHint": "Kolečkem nad číslicí ji změníte",
+        "mouseWheel": "Kolečko myši:",
+        "wheelOption": "Měnit číslici pod ukazatelem"
     },
     "sk": {
         "start": "Spustiť",
@@ -934,6 +1070,7 @@ var data = {
         "quickStep": "Krok (sekundy):",
         "notifTitle": "Časovač dokončený",
         "notifTitleNamed": "„%1“ sa skončil",
+        "endedAt": "Skončil o %1, keď Plasma nebežala",
         "modeCountdown": "Odpočítavanie",
         "modeStopwatch": "Stopky",
         "startStopwatch": "Spustiť stopky",
@@ -948,7 +1085,16 @@ var data = {
         "layoutBelow": "Pod časom",
         "layoutAbove": "Nad časom",
         "layoutNone": "Bez tlačidiel",
-        "plusMinus": "Tlačidlá +/− (odpočítavanie):"
+        "plusMinus": "Tlačidlá +/− (odpočítavanie):",
+        "middleClick": "Stredné tlačidlo:",
+        "restart": "Spustiť znova",
+        "untilTime": "Do určitého času…",
+        "untilTitle": "Odpočítavanie do určitého času",
+        "untilAt": "Do %1",
+        "endsAt": "Koniec o %1",
+        "wheelHint": "Kolieskom nad číslicou ju zmeníte",
+        "mouseWheel": "Koliesko myši:",
+        "wheelOption": "Meniť číslicu pod ukazovateľom"
     },
     "sl": {
         "start": "Začni",
@@ -992,6 +1138,7 @@ var data = {
         "quickStep": "Korak (sekunde):",
         "notifTitle": "Časovnik končan",
         "notifTitleNamed": "»%1« končano",
+        "endedAt": "Končano ob %1, ko Plasma ni tekla",
         "modeCountdown": "Odštevanje",
         "modeStopwatch": "Štoparica",
         "startStopwatch": "Zaženi štoparico",
@@ -1006,7 +1153,16 @@ var data = {
         "layoutBelow": "Pod časom",
         "layoutAbove": "Nad časom",
         "layoutNone": "Brez gumbov",
-        "plusMinus": "Gumba +/− (odštevanje):"
+        "plusMinus": "Gumba +/− (odštevanje):",
+        "middleClick": "Srednji klik:",
+        "restart": "Začni znova",
+        "untilTime": "Do določene ure…",
+        "untilTitle": "Odštevanje do določene ure",
+        "untilAt": "Do %1",
+        "endsAt": "Konec ob %1",
+        "wheelHint": "Z vrtenjem kolesca nad števko jo spremenite",
+        "mouseWheel": "Kolesce miške:",
+        "wheelOption": "Spremeni števko pod kazalcem"
     },
     "hr": {
         "start": "Pokreni",
@@ -1050,6 +1206,7 @@ var data = {
         "quickStep": "Korak (sekunde):",
         "notifTitle": "Mjerač vremena završen",
         "notifTitleNamed": "„%1“ završeno",
+        "endedAt": "Završeno u %1, dok Plasma nije radila",
         "modeCountdown": "Odbrojavanje",
         "modeStopwatch": "Štoperica",
         "startStopwatch": "Pokreni štopericu",
@@ -1064,7 +1221,16 @@ var data = {
         "layoutBelow": "Ispod vremena",
         "layoutAbove": "Iznad vremena",
         "layoutNone": "Bez gumba",
-        "plusMinus": "Gumbi +/− (odbrojavanje):"
+        "plusMinus": "Gumbi +/− (odbrojavanje):",
+        "middleClick": "Srednji klik:",
+        "restart": "Ponovno pokreni",
+        "untilTime": "Do određenog vremena…",
+        "untilTitle": "Odbrojavanje do određenog vremena",
+        "untilAt": "Do %1",
+        "endsAt": "Završava u %1",
+        "wheelHint": "Kotačićem iznad znamenke mijenjate je",
+        "mouseWheel": "Kotačić miša:",
+        "wheelOption": "Mijenjaj znamenku ispod pokazivača"
     },
     "bg": {
         "start": "Старт",
@@ -1108,6 +1274,7 @@ var data = {
         "quickStep": "Стъпка (секунди):",
         "notifTitle": "Таймерът приключи",
         "notifTitleNamed": "„%1“ завърши",
+        "endedAt": "Приключи в %1, докато Plasma не работеше",
         "modeCountdown": "Обратно броене",
         "modeStopwatch": "Хронометър",
         "startStopwatch": "Стартирай хронометъра",
@@ -1122,7 +1289,16 @@ var data = {
         "layoutBelow": "Под времето",
         "layoutAbove": "Над времето",
         "layoutNone": "Без бутони",
-        "plusMinus": "Бутони +/− (обратно броене):"
+        "plusMinus": "Бутони +/− (обратно броене):",
+        "middleClick": "Среден клик:",
+        "restart": "Отначало",
+        "untilTime": "До определен час…",
+        "untilTitle": "Обратно броене до определен час",
+        "untilAt": "До %1",
+        "endsAt": "Край в %1",
+        "wheelHint": "Превъртете колелцето над цифра, за да я промените",
+        "mouseWheel": "Колелце на мишката:",
+        "wheelOption": "Промяна на цифрата под показалеца"
     },
     "ro": {
         "start": "Pornește",
@@ -1166,6 +1342,7 @@ var data = {
         "quickStep": "Pas (secunde):",
         "notifTitle": "Cronometru încheiat",
         "notifTitleNamed": "„%1” încheiat",
+        "endedAt": "Încheiat la %1, cât timp Plasma nu rula",
         "modeCountdown": "Numărătoare inversă",
         "modeStopwatch": "Cronometru",
         "startStopwatch": "Pornește cronometrul",
@@ -1180,7 +1357,16 @@ var data = {
         "layoutBelow": "Sub timp",
         "layoutAbove": "Deasupra timpului",
         "layoutNone": "Fără butoane",
-        "plusMinus": "Butoane +/− (numărătoare inversă):"
+        "plusMinus": "Butoane +/− (numărătoare inversă):",
+        "middleClick": "Clic de mijloc:",
+        "restart": "Repornește",
+        "untilTime": "Până la o oră…",
+        "untilTitle": "Numărătoare inversă până la o oră",
+        "untilAt": "Până la %1",
+        "endsAt": "Se termină la %1",
+        "wheelHint": "Derulați pe o cifră pentru a o schimba",
+        "mouseWheel": "Rotița mouse-ului:",
+        "wheelOption": "Schimbă cifra de sub cursor"
     },
     "hu": {
         "start": "Indítás",
@@ -1224,6 +1410,7 @@ var data = {
         "quickStep": "Lépés (másodperc):",
         "notifTitle": "Időzítő befejeződött",
         "notifTitleNamed": "„%1” befejeződött",
+        "endedAt": "Befejeződött (%1), amíg a Plasma nem futott",
         "modeCountdown": "Visszaszámlálás",
         "modeStopwatch": "Stopperóra",
         "startStopwatch": "Stopperóra indítása",
@@ -1238,7 +1425,16 @@ var data = {
         "layoutBelow": "Az idő alatt",
         "layoutAbove": "Az idő fölött",
         "layoutNone": "Nincs gomb",
-        "plusMinus": "+/− gombok (visszaszámlálás):"
+        "plusMinus": "+/− gombok (visszaszámlálás):",
+        "middleClick": "Középső kattintás:",
+        "restart": "Újraindítás",
+        "untilTime": "Egy időpontig…",
+        "untilTitle": "Visszaszámlálás egy időpontig",
+        "untilAt": "Eddig: %1",
+        "endsAt": "Vége: %1",
+        "wheelHint": "Görgessen egy számjegy fölött a módosításához",
+        "mouseWheel": "Egérgörgő:",
+        "wheelOption": "A mutató alatti számjegy módosítása"
     },
     "et": {
         "start": "Alusta",
@@ -1282,6 +1478,7 @@ var data = {
         "quickStep": "Samm (sekundid):",
         "notifTitle": "Taimer lõppes",
         "notifTitleNamed": "„%1“ lõppes",
+        "endedAt": "Lõppes kell %1, kui Plasma ei töötanud",
         "modeCountdown": "Tagasiloendus",
         "modeStopwatch": "Stopper",
         "startStopwatch": "Käivita stopper",
@@ -1296,7 +1493,16 @@ var data = {
         "layoutBelow": "Aja all",
         "layoutAbove": "Aja kohal",
         "layoutNone": "Nuppe pole",
-        "plusMinus": "+/− nupud (tagasiloendus):"
+        "plusMinus": "+/− nupud (tagasiloendus):",
+        "middleClick": "Keskmine klõps:",
+        "restart": "Alusta uuesti",
+        "untilTime": "Kellaajani…",
+        "untilTitle": "Tagasiloendus kellaajani",
+        "untilAt": "Kuni %1",
+        "endsAt": "Lõpeb kell %1",
+        "wheelHint": "Keri numbri kohal, et seda muuta",
+        "mouseWheel": "Hiireratas:",
+        "wheelOption": "Muuda kursori all olevat numbrit"
     },
     "lv": {
         "start": "Sākt",
@@ -1340,6 +1546,7 @@ var data = {
         "quickStep": "Solis (sekundes):",
         "notifTitle": "Taimeris pabeigts",
         "notifTitleNamed": "„%1“ pabeigta",
+        "endedAt": "Beidzās %1, kamēr Plasma nedarbojās",
         "modeCountdown": "Atpakaļskaitīšana",
         "modeStopwatch": "Hronometrs",
         "startStopwatch": "Palaist hronometru",
@@ -1354,7 +1561,16 @@ var data = {
         "layoutBelow": "Zem laika",
         "layoutAbove": "Virs laika",
         "layoutNone": "Bez pogām",
-        "plusMinus": "+/− pogas (atpakaļskaitīšana):"
+        "plusMinus": "+/− pogas (atpakaļskaitīšana):",
+        "middleClick": "Vidējais klikšķis:",
+        "restart": "Sākt no jauna",
+        "untilTime": "Līdz noteiktam laikam…",
+        "untilTitle": "Atpakaļskaitīšana līdz noteiktam laikam",
+        "untilAt": "Līdz %1",
+        "endsAt": "Beigsies %1",
+        "wheelHint": "Ritiniet virs cipara, lai to mainītu",
+        "mouseWheel": "Peles ritenītis:",
+        "wheelOption": "Mainīt ciparu zem rādītāja"
     },
     "lt": {
         "start": "Pradėti",
@@ -1398,6 +1614,7 @@ var data = {
         "quickStep": "Žingsnis (sekundės):",
         "notifTitle": "Laikmatis baigtas",
         "notifTitleNamed": "„%1“ baigta",
+        "endedAt": "Baigėsi %1, kol Plasma neveikė",
         "modeCountdown": "Atgalinis skaičiavimas",
         "modeStopwatch": "Chronometras",
         "startStopwatch": "Paleisti chronometrą",
@@ -1412,7 +1629,16 @@ var data = {
         "layoutBelow": "Po laiku",
         "layoutAbove": "Virš laiko",
         "layoutNone": "Be mygtukų",
-        "plusMinus": "+/− mygtukai (atgalinis skaičiavimas):"
+        "plusMinus": "+/− mygtukai (atgalinis skaičiavimas):",
+        "middleClick": "Vidurinis spustelėjimas:",
+        "restart": "Pradėti iš naujo",
+        "untilTime": "Iki nustatyto laiko…",
+        "untilTitle": "Atgalinis skaičiavimas iki nustatyto laiko",
+        "untilAt": "Iki %1",
+        "endsAt": "Baigsis %1",
+        "wheelHint": "Slinkite virš skaitmens, kad jį pakeistumėte",
+        "mouseWheel": "Pelės ratukas:",
+        "wheelOption": "Keisti skaitmenį po žymekliu"
     },
     "mt": {
         "start": "Ibda",
@@ -1456,6 +1682,7 @@ var data = {
         "quickStep": "Pass (sekondi):",
         "notifTitle": "It-timer intemm",
         "notifTitleNamed": "«%1» intemm",
+        "endedAt": "Intemm fil-%1, waqt li Plasma ma kienx qed jaħdem",
         "modeCountdown": "Għadd lura",
         "modeStopwatch": "Kronometru",
         "startStopwatch": "Ibda l-kronometru",
@@ -1470,7 +1697,16 @@ var data = {
         "layoutBelow": "Taħt il-ħin",
         "layoutAbove": "Fuq il-ħin",
         "layoutNone": "L-ebda buttuna",
-        "plusMinus": "Buttuni +/− (għadd lura):"
+        "plusMinus": "Buttuni +/− (għadd lura):",
+        "middleClick": "Klikk tan-nofs:",
+        "restart": "Erġa' ibda",
+        "untilTime": "Sa ċertu ħin…",
+        "untilTitle": "Għadd lura sa ċertu ħin",
+        "untilAt": "Sa %1",
+        "endsAt": "Jintemm fil-%1",
+        "wheelHint": "Dawwar ir-rota fuq ċifra biex tibdilha",
+        "mouseWheel": "Ir-rota tal-maws:",
+        "wheelOption": "Ibdel iċ-ċifra taħt il-pointer"
     },
     "ga": {
         "start": "Tosaigh",
@@ -1514,6 +1750,7 @@ var data = {
         "quickStep": "Céim (soicindí):",
         "notifTitle": "Amadóir críochnaithe",
         "notifTitleNamed": "“%1” críochnaithe",
+        "endedAt": "Críochnaithe ag %1, nuair nach raibh Plasma ag rith",
         "modeCountdown": "Comhaireamh síos",
         "modeStopwatch": "Stopuaireadóir",
         "startStopwatch": "Tosaigh an stopuaireadóir",
@@ -1528,6 +1765,15 @@ var data = {
         "layoutBelow": "Faoin am",
         "layoutAbove": "Os cionn an ama",
         "layoutNone": "Gan cnaipí",
-        "plusMinus": "Cnaipí +/− (comhaireamh síos):"
+        "plusMinus": "Cnaipí +/− (comhaireamh síos):",
+        "middleClick": "Cliceáil lárnach:",
+        "restart": "Atosaigh",
+        "untilTime": "Go dtí am áirithe…",
+        "untilTitle": "Comhaireamh síos go dtí am áirithe",
+        "untilAt": "Go dtí %1",
+        "endsAt": "Críochnaíonn ag %1",
+        "wheelHint": "Scrollaigh ar dhigit chun é a athrú",
+        "mouseWheel": "Roth na luiche:",
+        "wheelOption": "Athraigh an digit faoin bpointeoir"
     }
 }

@@ -342,9 +342,11 @@ PlasmoidItem {
         root.saveRunState()
     }
     // Mouse wheel on a digit: changes the countdown by that digit's value (1 s, 10 s,
-    // 1 min, 10 min, 1 h, 10 h), with carry (50:00 + 10 min = 1:00:00), within
-    // 1 s .. 99:59:59. Only on a stopped countdown.
-    readonly property bool wheelEnabled: !root.chrono && !root.running
+    // 1 min, 10 min, 1 h, 10 h), with carry (50:00 + 10 min = 01:00:00), within
+    // 1 s .. 99:59:59. Only on a stopped countdown, and if not turned off in the settings
+    // (then the wheel is not taken at all: it goes back to Plasma).
+    readonly property bool wheelEnabled: Plasmoid.configuration.wheelChangesDigits
+        && !root.chrono && !root.running
     readonly property int maxSeconds: 99 * 3600 + 59 * 60 + 59
     function wheelChange(unit, steps) {
         if (!root.wheelEnabled) return
@@ -1019,9 +1021,11 @@ PlasmoidItem {
     Plasmoid.constraintHints: Plasmoid.CanFillArea
 
     toolTipMainText: root.chrono ? lang.t("modeStopwatch") : lang.t("modeCountdown")
-    // A running countdown also says when it ends ("Ends at 15:30").
+    // A running countdown also says when it ends ("Ends at 15:30"); a stopped one, that the
+    // wheel changes its digits.
     toolTipSubText: root.fmt(root.shown)
         + (root.running && !root.chrono ? "\n" + lang.tr("endsAt", root.fmtClock(root.endTime)) : "")
+        + (root.wheelEnabled ? "\n" + lang.t("wheelHint") : "")
     // Custom tooltip content so both lines are centered (Plasma's default one is
     // left-aligned). The two texts above are kept for accessibility.
     toolTipItem: Item {

@@ -21,16 +21,20 @@ Features:
 - Countdown and stopwatch in the same widget, started from the right-click menu or by clicking
   the digits while stopped
 - Adjustable font: size, family and color of the digits
-- Start / Pause / Reset, clock-based (accurate, survives system sleep)
+- Start / Pause / Reset, clock-based (accurate, survives system sleep); middle click on the
+  widget = Start / Pause
+- Mouse wheel on a digit of a stopped countdown to change it (from 1 s up to 10 h)
 - Right-click menu: your countdowns in plain words ("Countdown 15 min"), any other duration,
-  and "Start stopwatch"
+  a countdown to a clock time ("Until a time…"), and "Start stopwatch"
 - Countdown editor (hh:mm:ss, optional names, reordering)
-- Remembers the mode and the last chosen duration
+- Remembers the mode and the last chosen duration, and keeps a running countdown or stopwatch
+  when Plasma restarts
 - In a panel: the time, the icon with a progress ring or bar, or the icon while idle and the
   time once started
 - Four button layouts, optional text, adjustable size, optional +/− buttons
 - Warning color near the end of a countdown
-- End of countdown: bundled beep (repeatable or off) or a custom sound, plus an optional notification
+- End of countdown: bundled beep (repeatable or off) or a custom sound, plus an optional
+  notification with "+1 min" and "Restart" buttons
 - 26 languages (all official EU languages + Russian + Ukrainian); English and French are
   reviewed, the others are machine translations: corrections are welcome on GitHub
 
@@ -46,20 +50,24 @@ réglable : les chiffres restent lisibles sur le bureau, et le temps s'adapte au
 
 Fonctions : minuteur et chronomètre dans le même widget, lancés depuis le clic droit ou d'un clic
 sur les chiffres à l'arrêt ; police réglable ; Démarrer/Pause/Réinitialiser calés sur l'horloge
-(précis, résistent à la veille) ; menu clic droit avec vos minuteurs en clair (« Minuteur 15 min »),
-une durée libre et « Lancer le chronomètre » ; éditeur de durées hh:mm:ss avec noms et ordre ;
-mémorise le mode et la dernière durée ; dans un panneau : le temps, l'icône avec un anneau ou une
-barre de progression, ou l'icône au repos puis le temps une fois lancé ; quatre dispositions de
-boutons, texte et taille réglables, boutons +/− en option ; couleur d'alerte en fin de minuteur ;
-son de fin personnalisable + notification ; 26 langues (anglais et français relus, les autres
-traduites automatiquement : vos corrections sont les bienvenues sur GitHub).
+(précis, résistent à la veille), clic milieu = Démarrer/Pause ; molette sur un chiffre d'un
+minuteur à l'arrêt pour le changer (de 1 s à 10 h) ; menu clic droit avec vos minuteurs en clair
+(« Minuteur 15 min »), une durée libre, un décompte jusqu'à une heure (« Jusqu'à une heure… ») et
+« Lancer le chronomètre » ; éditeur de durées hh:mm:ss avec noms et ordre ; mémorise le mode et la
+dernière durée, et garde un minuteur ou un chronomètre en marche quand Plasma redémarre ; dans un
+panneau : le temps, l'icône avec un anneau ou une barre de progression, ou l'icône au repos puis le
+temps une fois lancé ; quatre dispositions de boutons, texte et taille réglables, boutons +/− en
+option ; couleur d'alerte en fin de minuteur ; son de fin personnalisable + notification avec
+boutons « +1 min » et « Relancer » ; 26 langues (anglais et français relus, les autres traduites
+automatiquement : vos corrections sont les bienvenues sur GitHub).
 
 Mise à jour depuis la 1.2 ou avant : l'identifiant du widget a changé, retirez l'ancien Big Timer
 du bureau ou du panneau et ajoutez-le de nouveau (les réglages repartent des nouveaux défauts).
 
 ## Changelog — next version
 - New: on a stopped countdown, scroll on a digit to change it (from 1 s up to 10 h). Works on
-  the desktop, in the popup, and in a horizontal panel that shows the time.
+  the desktop, in the popup, and in a horizontal panel that shows the time; the tooltip says
+  so. It can be turned off on the *Buttons* page.
 - New: a running or paused countdown or stopwatch is kept when Plasma restarts. A countdown
   that ended while Plasma was not running goes back to its duration without a sound (the
   notification, if enabled, says when it ended). A running stopwatch started more than
@@ -74,10 +82,13 @@ du bureau ou du panneau et ajoutez-le de nouveau (les réglages repartent des no
 - Changed: on the desktop, the digits are always shown as hh:mm:ss, so the widget no longer
   grows to the right when the time goes past one hour.
 - Fixed: the buttons beside the digits were slightly too high.
+- The new texts are translated into the 26 languages (machine translations, except English
+  and French).
 
 ### Changelog — next version (FR)
 - Nouveau : sur un minuteur à l'arrêt, la molette sur un chiffre le change (de 1 s à 10 h).
-  Sur le bureau, dans la bulle, et dans un panneau horizontal qui affiche le temps.
+  Sur le bureau, dans la bulle, et dans un panneau horizontal qui affiche le temps ;
+  l'infobulle l'indique. Désactivable dans la page *Buttons*.
 - Nouveau : un minuteur ou un chronomètre en marche ou en pause est gardé quand Plasma
   redémarre. Un minuteur terminé pendant que Plasma était arrêté revient à sa durée sans son
   (la notification, si elle est activée, dit quand il s'est terminé). Un chronomètre en marche
@@ -94,6 +105,8 @@ du bureau ou du panneau et ajoutez-le de nouveau (les réglages repartent des no
 - Modifié : sur le bureau, les chiffres sont toujours affichés en hh:mm:ss, pour que le widget
   ne grandisse plus vers la droite quand le temps passe une heure.
 - Corrigé : les boutons à côté des chiffres étaient un peu trop hauts.
+- Les nouveaux textes sont traduits dans les 26 langues (traduction automatique, sauf anglais
+  et français).
 
 ## Changelog — v1.3.2
 Fixes only.

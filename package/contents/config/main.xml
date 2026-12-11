@@ -91,6 +91,10 @@
       <label>Middle click on the widget starts / pauses</label>
       <default>true</default>
     </entry>
+    <entry name="wheelChangesDigits" type="Bool">
+      <label>Mouse wheel on a digit of a stopped countdown changes it</label>
+      <default>true</default>
+    </entry>
 
     <!-- ===== Countdowns (right-click / launch menu) ===== -->
     <entry name="presetDurations" type="String">

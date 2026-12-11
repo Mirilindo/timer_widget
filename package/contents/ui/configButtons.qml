@@ -12,6 +12,7 @@ KCM.SimpleKCM {
     property alias cfg_showPlusMinus: plusMinusCheck.checked
     property alias cfg_quickStepSeconds: stepSpin.value
     property alias cfg_middleClickToggle: middleCheck.checked
+    property alias cfg_wheelChangesDigits: wheelCheck.checked
 
     Translations { id: lang }
 
@@ -62,6 +63,11 @@ KCM.SimpleKCM {
             id: middleCheck
             Kirigami.FormData.label: lang.t("middleClick")
             text: lang.t("start") + " / " + lang.t("pause")
+        }
+        QQC2.CheckBox {
+            id: wheelCheck
+            Kirigami.FormData.label: lang.t("mouseWheel")
+            text: lang.t("wheelOption")
         }
     }
 }

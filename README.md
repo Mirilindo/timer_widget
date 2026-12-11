@@ -13,19 +13,25 @@ time fits the panel it sits in.
   the right-click menu, or by clicking the digits while stopped
 - **Adjustable font** — size, family and color of the digits
 - **Start / Pause / Reset**, clock-based (accurate, survives system sleep); Reset always goes
-  back to the chosen duration (countdown) or to zero (stopwatch)
+  back to the chosen duration (countdown) or to zero (stopwatch). A **middle click** on the
+  widget starts or pauses it (can be turned off). While a countdown runs, the tooltip shows
+  when it ends
+- **Mouse wheel** on a digit of a stopped countdown changes that digit (from 1 s up to 10 h),
+  on the desktop, in the popup and in a horizontal panel that shows the time (can be turned
+  off)
 - **Right-click menu**: Start/Pause, Reset, your countdowns written in plain words
-  (`Countdown 15 min`, `Countdown 1 h`), *Other duration…* for any duration, and
-  *Start stopwatch*
+  (`Countdown 15 min`, `Countdown 1 h`), *Other duration…* for any duration, *Until a time…*
+  for a countdown to a clock time (`15:00`, cannot be paused), and *Start stopwatch*
 - **Countdown editor**: a list of `hh:mm:ss` durations with optional names and reordering
-- **Remembers** the mode and the last chosen duration
+- **Remembers** the mode and the last chosen duration, and keeps a running or paused countdown
+  or stopwatch when Plasma restarts
 - **In a panel**: the time (sized to the panel), the icon with a progress ring or bar, or the
   icon while idle and the time once started — click to open the full timer
 - **Buttons**: four layouts (Reset left / Start right, below, above, none), optional text,
   adjustable size, optional **+/−** buttons for the countdown
 - **Warning color** near the end of a countdown (configurable threshold)
 - **End of countdown**: the bundled beep (repeatable N times, or off) or a **custom sound**, plus
-  an optional **desktop notification**
+  an optional **desktop notification** with **+1 min** and **Restart** buttons
 - **26 languages** (all official EU languages + Russian + Ukrainian)
 
 ## Screenshots
