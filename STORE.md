@@ -65,7 +65,7 @@ automatiquement : vos corrections sont les bienvenues sur GitHub).
 Mise à jour depuis la 1.2 ou avant : l'identifiant du widget a changé, retirez l'ancien Big Timer
 du bureau ou du panneau et ajoutez-le de nouveau (les réglages repartent des nouveaux défauts).
 
-## Changelog — next version
+## Changelog — v1.4
 - New: on a stopped countdown, scroll on a digit to change it (from 1 s up to 10 h). Works on
   the desktop, in the popup, and in a horizontal panel that shows the time; in the panel, the
   tooltip says so. It can be turned off on the *Buttons* page.
@@ -84,10 +84,14 @@ du bureau ou du panneau et ajoutez-le de nouveau (les réglages repartent des no
 - Changed: on the desktop, the digits are always shown as hh:mm:ss, so the widget no longer
   grows to the right when the time goes past one hour.
 - Fixed: the buttons beside the digits were slightly too high.
+- Fixed: the + and − buttons now stop the end sound, like Start and Reset.
+- Fixed: + after a countdown ended kept the old one: nearly empty ring, warning color at once,
+  and an end notification announcing the old countdown. It now counts as a new countdown of
+  that time; Reset still goes back to your duration.
 - The new texts are translated into the 26 languages (machine translations, except English
   and French).
 
-### Changelog — next version (FR)
+### Changelog — v1.4 (FR)
 - Nouveau : sur un minuteur à l'arrêt, la molette sur un chiffre le change (de 1 s à 10 h).
   Sur le bureau, dans la bulle, et dans un panneau horizontal qui affiche le temps ;
   dans le panneau, l'infobulle l'indique. Désactivable dans la page *Buttons*.
@@ -108,6 +112,10 @@ du bureau ou du panneau et ajoutez-le de nouveau (les réglages repartent des no
 - Modifié : sur le bureau, les chiffres sont toujours affichés en hh:mm:ss, pour que le widget
   ne grandisse plus vers la droite quand le temps passe une heure.
 - Corrigé : les boutons à côté des chiffres étaient un peu trop hauts.
+- Corrigé : les boutons + et − coupent maintenant le son de fin, comme Démarrer et Réinitialiser.
+- Corrigé : + après la fin d'un minuteur gardait l'ancien : anneau presque vide, couleur d'alerte
+  tout de suite, et une notification de fin qui annonçait l'ancien minuteur. C'est maintenant
+  un nouveau décompte de ce temps ; Réinitialiser revient toujours à votre durée.
 - Les nouveaux textes sont traduits dans les 26 langues (traduction automatique, sauf anglais
   et français).
 
