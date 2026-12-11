@@ -17,8 +17,9 @@ PlasmoidItem {
     // Two modes share the same display and buttons:
     //  - countdown: counts down from `target` (a duration picked in the menu);
     //  - stopwatch: counts up from zero, with no end.
-    // The mode and the last picked duration are remembered in hidden config entries, so
-    // the widget comes back as it was left (but stopped) after a Plasma restart.
+    // The mode, the last picked duration and the running/paused state are remembered in
+    // hidden config entries, so the widget comes back as it was left after a Plasma
+    // restart (see restoreRunState for the limits).
     readonly property bool chrono: Plasmoid.configuration.timerMode === 1
     property bool running: false
 
@@ -83,7 +84,82 @@ PlasmoidItem {
         root.total = root.target
         root.remaining = root.target
         root.targetName = Plasmoid.configuration.lastDurationName
+        root.restoreRunState()
         root.rebuildPresets()
+    }
+
+    // ===== Running state across a Plasma restart =====
+    // Plasma may restart (crash, update) while a countdown runs: it must not be lost.
+    // The widget cannot tell a short restart from a logout or a reboot, so:
+    //  - a countdown still running resumes; one that ended meanwhile goes back to its
+    //    duration WITHOUT a sound, with a silent notification saying when it ended;
+    //  - a stopwatch resumes (the time away counts), unless it started over 12 h ago;
+    //  - a paused countdown or stopwatch stays paused at the same time.
+    readonly property double maxStopwatchResumeMs: 12 * 3600 * 1000
+    // Written on each start / pause / reset / time change, never every second. Reads the
+    // mode from the config, not root.chrono, which may lag right after setMode().
+    function saveRunState() {
+        var chrono = Plasmoid.configuration.timerMode === 1
+        var st = 0
+        var stamp = 0
+        if (chrono) {
+            if (root.running) { st = 1; stamp = root.runStartTime - root.elapsedMs }
+            else if (root.elapsedMs > 0) { st = 2; stamp = root.elapsedMs }
+        } else {
+            if (root.running) { st = 1; stamp = root.endTime }
+            else if (root.remaining > 0 && root.remaining !== root.target) {
+                st = 2; stamp = root.remaining
+            }
+        }
+        if (Plasmoid.configuration.runState !== st) Plasmoid.configuration.runState = st
+        if (Plasmoid.configuration.runStamp !== stamp) Plasmoid.configuration.runStamp = stamp
+    }
+    function restoreRunState() {
+        var st = Plasmoid.configuration.runState
+        var stamp = Plasmoid.configuration.runStamp
+        var now = Date.now()
+        if (st === 0 || !(stamp > 0)) return
+        if (root.chrono) {
+            if (st === 1 && now - stamp >= 0 && now - stamp < root.maxStopwatchResumeMs) {
+                root.elapsedMs = 0
+                root.runStartTime = stamp
+                root.elapsed = Math.floor((now - stamp) / 1000)
+                root.running = true
+                return
+            }
+            if (st === 2) {
+                root.elapsedMs = stamp
+                root.elapsed = Math.floor(stamp / 1000)
+                return
+            }
+        } else {
+            if (st === 1 && stamp > now) {
+                root.endTime = stamp
+                root.remaining = Math.ceil((stamp - now) / 1000)
+                root.total = Math.max(root.target, root.remaining)
+                root.running = true
+                return
+            }
+            if (st === 1) {
+                root.notifyMissedEnd(stamp)
+            } else if (st === 2) {
+                root.remaining = Math.min(Math.round(stamp), root.maxSeconds)
+                root.total = Math.max(root.target, root.remaining)
+                return
+            }
+        }
+        // Not resumable (ended meanwhile, stopwatch too old): stopped, state cleared.
+        root.saveRunState()
+    }
+    // The countdown ended while Plasma was not running: say so, but no sound.
+    function notifyMissedEnd(endMs) {
+        if (!Plasmoid.configuration.showNotification) return
+        doneNotification.title = root.targetName !== ""
+            ? lang.tr("notifTitleNamed", root.targetName)
+            : lang.t("notifTitle")
+        doneNotification.text = lang.tr("endedAt",
+            Qt.formatTime(new Date(endMs), Qt.locale().timeFormat(Locale.ShortFormat)))
+        doneNotification.sendEvent()
     }
 
     // Translations (strings.js)
@@ -91,12 +167,12 @@ PlasmoidItem {
 
     // ===== Formatting =====
     function pad(n) { return n < 10 ? "0" + n : "" + n }
-    // Digits: mm:ss, or hh:mm:ss from one hour.
-    function fmt(s) {
+    // Digits: mm:ss, or hh:mm:ss from one hour (always with `withHours`).
+    function fmt(s, withHours) {
         var h = Math.floor(s / 3600)
         var m = Math.floor((s % 3600) / 60)
         var sec = s % 60
-        return (h > 0 ? pad(h) + ":" : "") + pad(m) + ":" + pad(sec)
+        return (h > 0 || withHours ? pad(h) + ":" : "") + pad(m) + ":" + pad(sec)
     }
     // Readable duration, zero parts omitted: 15 min / 1 h / 1 h 30 min / 45 s.
     // Used by the menu, the notification and the +/- button texts.
@@ -120,6 +196,7 @@ PlasmoidItem {
         if (root.chrono) {
             root.runStartTime = Date.now()
             root.running = true
+            root.saveRunState()
             return
         }
         if (root.remaining <= 0) {
@@ -128,12 +205,14 @@ PlasmoidItem {
         }
         root.endTime = Date.now() + root.remaining * 1000
         root.running = true
+        root.saveRunState()
     }
     function pause() {
         if (root.chrono) {
             root.elapsedMs = root.liveElapsedMs()
             root.running = false
             root.elapsed = Math.floor(root.elapsedMs / 1000)
+            root.saveRunState()
             return
         }
         var left = Math.max(0, Math.ceil((root.endTime - Date.now()) / 1000))
@@ -144,6 +223,7 @@ PlasmoidItem {
             root.endTime = 0
             root.onFinished()
         }
+        root.saveRunState()
     }
     function toggle() {
         if (root.running) root.pause()
@@ -159,6 +239,7 @@ PlasmoidItem {
         root.elapsedMs = 0
         root.runStartTime = 0
         root.elapsed = 0
+        root.saveRunState()
     }
     function setMode(m) {
         if (Plasmoid.configuration.timerMode !== m) Plasmoid.configuration.timerMode = m
@@ -182,6 +263,7 @@ PlasmoidItem {
         root.reset()
         root.runStartTime = Date.now()
         root.running = true
+        root.saveRunState()
     }
     // +/- buttons: add (or remove) time to the countdown, running or paused.
     function addSeconds(delta) {
@@ -203,7 +285,49 @@ PlasmoidItem {
                 root.endTime = Date.now() + v * 1000
             }
         }
+        root.saveRunState()
     }
+    // Mouse wheel on a digit: changes the countdown by that digit's value (1 s, 10 s,
+    // 1 min, 10 min, 1 h, 10 h), with carry (50:00 + 10 min = 1:00:00), within
+    // 1 s .. 99:59:59. Only on a stopped countdown.
+    readonly property bool wheelEnabled: !root.chrono && !root.running
+    readonly property int maxSeconds: 99 * 3600 + 59 * 60 + 59
+    function wheelChange(unit, steps) {
+        if (!root.wheelEnabled) return
+        // At rest on the picked duration (or finished): the wheel changes the duration
+        // itself. Paused: like the +/- buttons, only the time left changes.
+        var atRest = root.remaining === root.target || root.remaining <= 0
+        var base = atRest ? root.target : root.remaining
+        // A notch that would leave the range is refused, not capped: from 03:32, -10 min
+        // leaves 03:32 as it is (capping to 00:01 was confusing in tests).
+        var sign = steps > 0 ? 1 : -1
+        while (steps !== 0 && (base + unit * steps < 1 || base + unit * steps > root.maxSeconds))
+            steps -= sign
+        if (steps === 0) return
+        var v = base + unit * steps
+        if (atRest) {
+            root.target = v
+            root.total = v
+            root.remaining = v
+            // The duration no longer matches a named timer.
+            root.targetName = ""
+            saveDurationTimer.restart()
+        } else {
+            root.remaining = v
+            if (v > root.total) root.total = v
+            root.saveRunState()
+        }
+    }
+    // Remember a duration set with the wheel once the wheel stops, not at every notch.
+    Timer {
+        id: saveDurationTimer
+        interval: 1000
+        onTriggered: {
+            Plasmoid.configuration.lastDuration = root.target
+            Plasmoid.configuration.lastDurationName = root.targetName
+        }
+    }
+
     function onFinished() {
         var n = Plasmoid.configuration.beepCount
         if (n > 0) root.playEndSound(n)
@@ -283,6 +407,7 @@ PlasmoidItem {
                 root.remaining = 0
                 root.running = false
                 root.endTime = 0
+                root.saveRunState()
                 root.onFinished()
             } else {
                 root.remaining = Math.ceil(left)
@@ -521,19 +646,167 @@ PlasmoidItem {
     }
 
     // ===== Views =====
-    // The digits. Clicking them while stopped opens the launch menu.
+    // Wheel support over a digits Label (put it inside the Label). Each digit's place is
+    // measured with FontMetrics on the Label's own font, so it works with any font and
+    // does not change how the digits are drawn.
+    component DigitWheel: Item {
+        id: dw
+        readonly property Item label: parent
+        // Extra condition set by the view (e.g. not in a vertical panel).
+        property bool allowed: true
+        readonly property bool wheelOn: root.wheelEnabled && dw.allowed
+        anchors.fill: parent
+
+        FontMetrics {
+            id: fm
+            font: dw.label.font
+        }
+        // One box per digit, left to right: x range of the glyph and its value in seconds,
+        // read from the right (1 s, 10 s, 1 min, 10 min, 1 h, 10 h).
+        // fm.font (not label.font) as argument: re-measured once fm has the new font.
+        readonly property var boxes: dw.measure(dw.label.text, fm.font, dw.label.width)
+        function measure(text, font, labelWidth) {
+            // Where the text starts inside the Label (it may be centered in a wider Label).
+            var inner = labelWidth - dw.label.leftPadding - dw.label.rightPadding
+            var free = Math.max(0, inner - fm.advanceWidth(text))
+            var align = dw.label.horizontalAlignment
+            var x0 = dw.label.leftPadding
+                + (align === Text.AlignHCenter ? free / 2 : align === Text.AlignRight ? free : 0)
+            var list = []
+            var values = [1, 10, 60, 600, 3600, 36000]
+            var k = 0
+            for (var i = text.length - 1; i >= 0; i--) {
+                if (text[i] < "0" || text[i] > "9") continue
+                list.unshift({
+                    x1: x0 + fm.advanceWidth(text.substring(0, i)),
+                    x2: x0 + fm.advanceWidth(text.substring(0, i + 1)),
+                    unit: values[Math.min(k, values.length - 1)]
+                })
+                k++
+            }
+            return list
+        }
+        // Digit nearest to x (so the ":" has no dead zone).
+        function unitAt(x) {
+            var best = 0, dist = Infinity
+            for (var i = 0; i < dw.boxes.length; i++) {
+                var d = Math.abs(x - (dw.boxes[i].x1 + dw.boxes[i].x2) / 2)
+                if (d < dist) { dist = d; best = dw.boxes[i].unit }
+            }
+            return best
+        }
+        function boxOf(unit) {
+            for (var i = 0; i < dw.boxes.length; i++)
+                if (dw.boxes[i].unit === unit) return dw.boxes[i]
+            return null
+        }
+
+        // During a gesture, the digit picked at the first notch stays the target, even if
+        // the text gets wider or narrower (50:00 -> 1:00:00) and moves under the pointer.
+        // The lock is only for a still pointer: moving the mouse ends it at once, so the
+        // next notch goes to the newly pointed digit (screen position, not position in the
+        // text, since the text itself moves when it re-centers).
+        property int lockedUnit: 0
+        property real lockSceneX: 0
+        property real acc: 0
+        function unlock() { gestureEnd.stop(); dw.lockedUnit = 0; dw.acc = 0 }
+        Timer {
+            id: gestureEnd
+            interval: 400
+            onTriggered: { dw.lockedUnit = 0; dw.acc = 0 }
+        }
+
+        WheelHandler {
+            id: wheel
+            enabled: dw.wheelOn
+            target: null
+            orientation: Qt.Vertical
+            acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+            onWheel: (event) => {
+                // Same direction as the physical gesture, natural scrolling or not.
+                var d = (event.inverted ? -1 : 1) * event.angleDelta.y
+                if (d === 0) return
+                if (dw.lockedUnit !== 0
+                        && Math.abs(wheel.point.scenePosition.x - dw.lockSceneX) > 4)
+                    dw.unlock()
+                if (dw.lockedUnit === 0) {
+                    dw.lockedUnit = dw.unitAt(wheel.point.position.x)
+                    dw.lockSceneX = wheel.point.scenePosition.x
+                }
+                // Restart the count when the direction changes.
+                if (dw.acc !== 0 && (d > 0) !== (dw.acc > 0)) dw.acc = 0
+                dw.acc += d
+                // One step per standard notch (120), the rest kept for touchpads.
+                var steps = (dw.acc > 0 ? Math.floor : Math.ceil)(dw.acc / 120)
+                if (steps !== 0) {
+                    dw.acc -= steps * 120
+                    root.wheelChange(dw.lockedUnit, steps)
+                }
+                gestureEnd.restart()
+            }
+        }
+        HoverHandler {
+            id: hover
+            enabled: dw.wheelOn
+            onPointChanged: {
+                if (dw.lockedUnit !== 0
+                        && Math.abs(hover.point.scenePosition.x - dw.lockSceneX) > 4)
+                    dw.unlock()
+            }
+        }
+
+        // Discreet underline under the digit the wheel would change.
+        readonly property var shownBox: !dw.wheelOn ? null
+            : dw.lockedUnit !== 0 ? dw.boxOf(dw.lockedUnit)
+            : hover.hovered ? dw.boxOf(dw.unitAt(hover.point.position.x))
+            : null
+        Rectangle {
+            visible: dw.shownBox !== null
+            x: dw.shownBox ? dw.shownBox.x1 : 0
+            width: dw.shownBox ? dw.shownBox.x2 - dw.shownBox.x1 : 0
+            y: dw.label.baselineOffset + Math.max(1, fm.underlinePosition)
+            height: Math.max(1, Math.round(fm.lineWidth))
+            color: dw.label.color
+            opacity: 0.6
+        }
+    }
+
+    // The digits. Clicking them while stopped opens the launch menu; the wheel changes a
+    // stopped countdown digit by digit.
     component Digits: QQC2.Label {
         id: digits
-        text: root.fmt(root.shown)
+        // Desktop: always hh:mm:ss, so the widget has its final width from the start and
+        // does not grow to the right when the time passes one hour (Plasma keeps a desktop
+        // widget's top-left corner). Reserving the width instead was not picked up by
+        // Plasma when the widget is first placed.
+        property bool alwaysHours: false
+        text: root.fmt(root.shown, digits.alwaysHours)
         font.family: root.digitsFamily
         font.features: root.digitsFeatures
         color: root.digitsColor
+        // Fonts leave more room above the digits (accents) than below, so the digits sit
+        // a bit low in their box and side buttons look too high. Shift the drawing (not the
+        // layout) so the middle of a "0" is the middle of the box.
+        property bool centerGlyphs: false
+        FontMetrics {
+            id: dfm
+            font: digits.font
+        }
+        transform: Translate {
+            y: {
+                if (!digits.centerGlyphs) return 0
+                var r = dfm.tightBoundingRect("0")
+                return Math.round(digits.height / 2 - (digits.baselineOffset + r.y + r.height / 2))
+            }
+        }
+
         MouseArea {
             anchors.fill: parent
             enabled: !root.running
             cursorShape: enabled ? Qt.PointingHandCursor : Qt.ArrowCursor
             onClicked: root.openLaunchMenu(digits)
         }
+        DigitWheel { }
     }
 
     // Button layout: 0 = Reset left / Start right of the digits, 1 = below, 2 = above,
@@ -576,6 +849,9 @@ PlasmoidItem {
                 Digits {
                     Layout.alignment: Qt.AlignVCenter
                     font.pointSize: Plasmoid.configuration.fontSize
+                    alwaysHours: !root.inPanel
+                    // Only matters with the buttons beside the digits.
+                    centerGlyphs: root.btnLayout === 0
                 }
                 RowLayout {
                     visible: root.btnLayout === 0
@@ -691,6 +967,11 @@ PlasmoidItem {
                                         * 100 / digitsMetrics.advanceWidth)
                            : Math.round(compactRoot.width / 3.2))
                 : Math.round(compactRoot.height * 0.6))
+            // Wheel digit by digit, horizontal panel only: in a vertical panel the text is
+            // shrunk to the panel width and a digit is too small to aim at.
+            DigitWheel {
+                allowed: !compactRoot.vertical && !compactRoot.iconMode
+            }
         }
         // Width of the current text at 100 px, to scale it to a vertical panel's width.
         TextMetrics {

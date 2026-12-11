@@ -122,5 +122,15 @@
       <label>Name of the last picked duration</label>
       <default></default>
     </entry>
+    <!-- Running or paused state, so it survives a Plasma restart. Written only on
+         start / pause / reset / time changes, never every second. -->
+    <entry name="runState" type="Int">
+      <label>0 = stopped, 1 = running, 2 = paused</label>
+      <default>0</default>
+    </entry>
+    <entry name="runStamp" type="Double">
+      <label>Countdown: end time (ms epoch) if running, seconds left if paused. Stopwatch: start time (ms epoch) if running, elapsed ms if paused</label>
+      <default>0</default>
+    </entry>
   </group>
 </kcfg>

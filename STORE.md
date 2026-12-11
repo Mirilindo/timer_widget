@@ -57,6 +57,28 @@ traduites automatiquement : vos corrections sont les bienvenues sur GitHub).
 Mise à jour depuis la 1.2 ou avant : l'identifiant du widget a changé, retirez l'ancien Big Timer
 du bureau ou du panneau et ajoutez-le de nouveau (les réglages repartent des nouveaux défauts).
 
+## Changelog — next version
+- New: on a stopped countdown, scroll on a digit to change it (from 1 s up to 10 h). Works on
+  the desktop, in the popup, and in a horizontal panel that shows the time.
+- New: a running or paused countdown or stopwatch is kept when Plasma restarts. A countdown
+  that ended while Plasma was not running goes back to its duration without a sound (the
+  notification, if enabled, says when it ended). A running stopwatch started more than
+  12 hours earlier is reset.
+- Changed: on the desktop, the digits are always shown as hh:mm:ss, so the widget no longer
+  grows to the right when the time goes past one hour.
+- Fixed: the buttons beside the digits were slightly too high.
+
+### Changelog — next version (FR)
+- Nouveau : sur un minuteur à l'arrêt, la molette sur un chiffre le change (de 1 s à 10 h).
+  Sur le bureau, dans la bulle, et dans un panneau horizontal qui affiche le temps.
+- Nouveau : un minuteur ou un chronomètre en marche ou en pause est gardé quand Plasma
+  redémarre. Un minuteur terminé pendant que Plasma était arrêté revient à sa durée sans son
+  (la notification, si elle est activée, dit quand il s'est terminé). Un chronomètre en marche
+  lancé il y a plus de 12 heures est remis à zéro.
+- Modifié : sur le bureau, les chiffres sont toujours affichés en hh:mm:ss, pour que le widget
+  ne grandisse plus vers la droite quand le temps passe une heure.
+- Corrigé : les boutons à côté des chiffres étaient un peu trop hauts.
+
 ## Changelog — v1.3.2
 Fixes only.
 - Fixed: Reset, Start, picking a countdown or starting the stopwatch now stops the end sound.
