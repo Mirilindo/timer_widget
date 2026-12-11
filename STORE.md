@@ -67,6 +67,10 @@ du bureau ou du panneau et ajoutez-le de nouveau (les réglages repartent des no
 - New: a middle click on the widget starts or pauses it (it can be turned off on the
   *Buttons* page).
 - Fixed: on the desktop, a middle click on the widget pasted the selection as a new note.
+- New: "Until a time…" in the menu: a countdown to a clock time (15:00), started at once. It
+  cannot be paused; Reset goes back to your usual duration.
+- New: the end notification has two buttons, "+1 min" and "Restart".
+- New: while a countdown runs, the tooltip says when it ends.
 - Changed: on the desktop, the digits are always shown as hh:mm:ss, so the widget no longer
   grows to the right when the time goes past one hour.
 - Fixed: the buttons beside the digits were slightly too high.
@@ -82,6 +86,11 @@ du bureau ou du panneau et ajoutez-le de nouveau (les réglages repartent des no
   page *Buttons*).
 - Corrigé : sur le bureau, un clic milieu sur le widget collait la sélection dans une nouvelle
   note.
+- Nouveau : « Jusqu'à une heure… » dans le menu : un décompte jusqu'à une heure de la journée
+  (15:00), lancé aussitôt. Il ne peut pas être mis en pause ; Réinitialiser revient à votre
+  durée habituelle.
+- Nouveau : la notification de fin a deux boutons, « +1 min » et « Relancer ».
+- Nouveau : pendant un décompte, l'infobulle indique l'heure de fin.
 - Modifié : sur le bureau, les chiffres sont toujours affichés en hh:mm:ss, pour que le widget
   ne grandisse plus vers la droite quand le temps passe une heure.
 - Corrigé : les boutons à côté des chiffres étaient un peu trop hauts.

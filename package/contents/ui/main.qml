@@ -37,6 +37,11 @@ PlasmoidItem {
     property int remaining: 0
     property double endTime: 0
     property string targetName: ""
+    // "Until a time" countdown: runs to a clock time (endTime), cannot be paused, and
+    // leaves the picked duration (`target`) alone. Cleared by Reset and by the next Start
+    // (not when it ends: the end notification still needs it). untilEnd = that clock time.
+    property bool untilMode: false
+    property double untilEnd: 0
 
     // Stopwatch.
     // elapsedMs    = time accumulated by finished run segments (the paused value);
@@ -106,7 +111,8 @@ PlasmoidItem {
             if (root.running) { st = 1; stamp = root.runStartTime - root.elapsedMs }
             else if (root.elapsedMs > 0) { st = 2; stamp = root.elapsedMs }
         } else {
-            if (root.running) { st = 1; stamp = root.endTime }
+            // 3 = running "until a time" (cannot be paused after the restart either).
+            if (root.running) { st = root.untilMode ? 3 : 1; stamp = root.endTime }
             else if (root.remaining > 0 && root.remaining !== root.target) {
                 st = 2; stamp = root.remaining
             }
@@ -133,15 +139,20 @@ PlasmoidItem {
                 return
             }
         } else {
-            if (st === 1 && stamp > now) {
+            if ((st === 1 || st === 3) && stamp > now) {
                 root.endTime = stamp
                 root.remaining = Math.ceil((stamp - now) / 1000)
                 root.total = Math.max(root.target, root.remaining)
+                if (st === 3) {
+                    root.untilMode = true
+                    root.untilEnd = stamp
+                    root.total = root.remaining
+                }
                 root.running = true
                 return
             }
-            if (st === 1) {
-                root.notifyMissedEnd(stamp)
+            if (st === 1 || st === 3) {
+                root.notifyMissedEnd(stamp, st === 3)
             } else if (st === 2) {
                 root.remaining = Math.min(Math.round(stamp), root.maxSeconds)
                 root.total = Math.max(root.target, root.remaining)
@@ -152,14 +163,18 @@ PlasmoidItem {
         root.saveRunState()
     }
     // The countdown ended while Plasma was not running: say so, but no sound.
-    function notifyMissedEnd(endMs) {
+    // `until`: it was an "until a time" countdown, so the picked duration's name is not its.
+    function notifyMissedEnd(endMs, until) {
         if (!Plasmoid.configuration.showNotification) return
-        doneNotification.title = root.targetName !== ""
+        doneNotification.title = root.targetName !== "" && !until
             ? lang.tr("notifTitleNamed", root.targetName)
             : lang.t("notifTitle")
-        doneNotification.text = lang.tr("endedAt",
-            Qt.formatTime(new Date(endMs), Qt.locale().timeFormat(Locale.ShortFormat)))
+        doneNotification.text = lang.tr("endedAt", root.fmtClock(endMs))
         doneNotification.sendEvent()
+    }
+    // Clock time of an epoch in ms, in the user's short format (15:30, 3:30 PM).
+    function fmtClock(ms) {
+        return Qt.formatTime(new Date(ms), Qt.locale().timeFormat(Locale.ShortFormat))
     }
 
     // Translations (strings.js)
@@ -206,6 +221,9 @@ PlasmoidItem {
     }
     function start() {
         root.stopSound()
+        // After an "until" countdown (ended or stopped at zero), Start runs the picked
+        // duration again.
+        root.untilMode = false
         if (root.chrono) {
             root.runStartTime = Date.now()
             root.running = true
@@ -238,7 +256,10 @@ PlasmoidItem {
         }
         root.saveRunState()
     }
+    // An "until a time" countdown cannot be paused (button, menu and middle click).
+    readonly property bool canPause: !(root.running && root.untilMode)
     function toggle() {
+        if (!root.canPause) return
         if (root.running) root.pause()
         else root.start()
     }
@@ -246,6 +267,7 @@ PlasmoidItem {
     function reset() {
         root.stopSound()
         root.running = false
+        root.untilMode = false
         root.endTime = 0
         root.total = root.target
         root.remaining = root.target
@@ -268,6 +290,21 @@ PlasmoidItem {
         root.targetName = name ? name : ""
         Plasmoid.configuration.lastDuration = s
         Plasmoid.configuration.lastDurationName = root.targetName
+    }
+    // Menu: count down to a clock time (epoch ms), started at once. The picked duration
+    // (target, lastDuration) is left alone: Reset goes back to it.
+    function startUntil(ms) {
+        root.setMode(0)
+        root.reset()
+        var left = Math.ceil((ms - Date.now()) / 1000)
+        if (left <= 0) return
+        root.untilMode = true
+        root.untilEnd = ms
+        root.endTime = ms
+        root.total = left
+        root.remaining = left
+        root.running = true
+        root.saveRunState()
     }
     // Menu: start the stopwatch from zero (restarts it if it was running). Written without
     // relying on root.chrono, which may update only after the mode change is processed.
@@ -294,6 +331,10 @@ PlasmoidItem {
                 // Reached zero by removing time: stop silently (no beep/notification).
                 root.running = false
                 root.endTime = 0
+            } else if (root.untilMode) {
+                // Move the clock time itself, exactly (15:00 + 1 min = 15:01).
+                root.endTime += delta * 1000
+                root.untilEnd = root.endTime
             } else {
                 root.endTime = Date.now() + v * 1000
             }
@@ -347,10 +388,12 @@ PlasmoidItem {
         if (Plasmoid.configuration.showNotification) {
             // Set here, not bound: choosing another duration must not change a notification
             // that is still shown.
-            doneNotification.title = root.targetName !== ""
+            doneNotification.title = root.targetName !== "" && !root.untilMode
                 ? lang.tr("notifTitleNamed", root.targetName)
                 : lang.t("notifTitle")
-            doneNotification.text = root.fmtLong(root.target)
+            doneNotification.text = root.untilMode
+                ? lang.tr("untilAt", root.fmtClock(root.untilEnd))
+                : root.fmtLong(root.target)
             doneNotification.sendEvent()
         }
     }
@@ -402,6 +445,32 @@ PlasmoidItem {
         componentName: "plasma_workspace"
         eventId: "notification"
         iconName: "chronometer"
+        // Buttons in the end notification. They do nothing if something is already running
+        // (an old notification must not change a countdown or stopwatch started since).
+        actions: [
+            NotificationAction {
+                label: "+" + root.fmtLong(60)
+                onActivated: root.snoozeOneMinute()
+            },
+            NotificationAction {
+                label: lang.t("restart")
+                onActivated: root.restartCountdown()
+            }
+        ]
+    }
+    // "+1 min": a one-minute countdown, started at once. Reset still goes back to the
+    // picked duration.
+    function snoozeOneMinute() {
+        if (root.running || root.chrono) return
+        root.total = 60
+        root.remaining = 60
+        root.start()
+    }
+    // "Restart": the picked duration again, from the start.
+    function restartCountdown() {
+        if (root.running || root.chrono) return
+        root.reset()
+        root.start()
     }
 
     // Recompute the shown time from the clock while running. The value is derived from
@@ -441,6 +510,7 @@ PlasmoidItem {
         id: startAction
         text: root.running ? lang.t("pause") : lang.t("start")
         icon.name: root.running ? "media-playback-pause" : "media-playback-start"
+        enabled: root.canPause
         onTriggered: root.toggle()
     }
     PlasmaCore.Action {
@@ -455,6 +525,12 @@ PlasmoidItem {
         text: lang.t("customCountdown")
         icon.name: "document-edit"
         onTriggered: setTimeWindow.openWith(0)
+    }
+    PlasmaCore.Action {
+        id: untilAction
+        text: lang.t("untilTime")
+        icon.name: "clock"
+        onTriggered: setTimeWindow.openUntil()
     }
     PlasmaCore.Action { id: sep2; isSeparator: true }
     PlasmaCore.Action {
@@ -499,7 +575,7 @@ PlasmoidItem {
         for (var j = 0; j < old.length; j++) old[j].destroy()
     }
     readonly property var launchActions: root.presetActions
-        .concat([customAction, sep2, stopwatchAction])
+        .concat([customAction, untilAction, sep2, stopwatchAction])
 
     Plasmoid.contextualActions: [startAction, resetAction, sep1]
         .concat(root.launchActions)
@@ -546,10 +622,14 @@ PlasmoidItem {
         flags: Qt.Dialog
         // Not modal: an application-modal window would block the whole plasmashell process
         // (panels, desktop, other widgets) while it is open.
-        title: lang.t("setTimeTitle")
+        title: setTimeWindow.until ? lang.t("untilTitle") : lang.t("setTimeTitle")
         color: Kirigami.Theme.backgroundColor
 
+        // false = a duration (h min s); true = a clock time (hh : mm) to count down to.
+        property bool until: false
+
         function openWith(sec) {
+            setTimeWindow.until = false
             inH.value = Math.floor(sec / 3600)
             inM.value = Math.floor((sec % 3600) / 60)
             inS.value = sec % 60
@@ -558,9 +638,30 @@ PlasmoidItem {
             setTimeWindow.requestActivate()
             inM.forceActiveFocus()
         }
+        // Proposed time: in about 30 minutes, rounded up to 5 minutes.
+        function openUntil() {
+            setTimeWindow.until = true
+            var d = new Date(Date.now() + 30 * 60 * 1000)
+            var m = Math.ceil(d.getMinutes() / 5) * 5
+            if (m >= 60) { d = new Date(d.getTime() + (60 - d.getMinutes()) * 60 * 1000); m = 0 }
+            inH.value = d.getHours()
+            inM.value = m
+            setTimeWindow.visible = true
+            setTimeWindow.raise()
+            setTimeWindow.requestActivate()
+            inH.forceActiveFocus()
+        }
         function accept() {
-            var s = inH.value * 3600 + inM.value * 60 + inS.value
-            if (s > 0) root.chooseDuration(s, "")
+            if (setTimeWindow.until) {
+                // Today at that time, or tomorrow if it is already past.
+                var t = new Date()
+                t.setHours(inH.value, inM.value, 0, 0)
+                if (t.getTime() <= Date.now()) t.setDate(t.getDate() + 1)
+                root.startUntil(t.getTime())
+            } else {
+                var s = inH.value * 3600 + inM.value * 60 + inS.value
+                if (s > 0) root.chooseDuration(s, "")
+            }
             setTimeWindow.visible = false
         }
         Shortcut {
@@ -582,14 +683,24 @@ PlasmoidItem {
                 id: timeRow
                 Layout.alignment: Qt.AlignHCenter
                 spacing: Kirigami.Units.smallSpacing
-                QQC2.SpinBox { id: inH; from: 0; to: 99 }
-                QQC2.Label { text: "h" }
-                Item { implicitWidth: Kirigami.Units.largeSpacing }
-                QQC2.SpinBox { id: inM; from: 0; to: 59 }
-                QQC2.Label { text: "min" }
-                Item { implicitWidth: Kirigami.Units.largeSpacing }
-                QQC2.SpinBox { id: inS; from: 0; to: 59 }
-                QQC2.Label { text: "s" }
+                // Clock time: hours 0-23, two-digit minutes, no seconds, "15 : 05".
+                QQC2.SpinBox {
+                    id: inH; from: 0; to: setTimeWindow.until ? 23 : 99
+                    wrap: setTimeWindow.until
+                }
+                QQC2.Label { text: setTimeWindow.until ? ":" : "h" }
+                Item { implicitWidth: Kirigami.Units.largeSpacing; visible: !setTimeWindow.until }
+                QQC2.SpinBox {
+                    id: inM; from: 0; to: 59
+                    wrap: setTimeWindow.until
+                    textFromValue: function (v, locale) {
+                        return setTimeWindow.until ? root.pad(v) : Number(v).toLocaleString(locale, "f", 0)
+                    }
+                }
+                QQC2.Label { text: "min"; visible: !setTimeWindow.until }
+                Item { implicitWidth: Kirigami.Units.largeSpacing; visible: !setTimeWindow.until }
+                QQC2.SpinBox { id: inS; from: 0; to: 59; visible: !setTimeWindow.until }
+                QQC2.Label { text: "s"; visible: !setTimeWindow.until }
             }
 
             RowLayout {
@@ -636,6 +747,7 @@ PlasmoidItem {
     component StartButton: TimerButton {
         icon.name: root.running ? "media-playback-pause" : "media-playback-start"
         text: root.running ? lang.t("pause") : lang.t("start")
+        enabled: root.canPause
         onClicked: root.toggle()
     }
     component ResetButton: TimerButton {
@@ -907,7 +1019,9 @@ PlasmoidItem {
     Plasmoid.constraintHints: Plasmoid.CanFillArea
 
     toolTipMainText: root.chrono ? lang.t("modeStopwatch") : lang.t("modeCountdown")
+    // A running countdown also says when it ends ("Ends at 15:30").
     toolTipSubText: root.fmt(root.shown)
+        + (root.running && !root.chrono ? "\n" + lang.tr("endsAt", root.fmtClock(root.endTime)) : "")
     // Custom tooltip content so both lines are centered (Plasma's default one is
     // left-aligned). The two texts above are kept for accessibility.
     toolTipItem: Item {

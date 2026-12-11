@@ -66,7 +66,12 @@ var data = {
         "layoutAbove": "Above the time",
         "layoutNone": "No buttons",
         "plusMinus": "+/− buttons (countdown):",
-        "middleClick": "Middle click:"
+        "middleClick": "Middle click:",
+        "restart": "Restart",
+        "untilTime": "Until a time…",
+        "untilTitle": "Count down to a time",
+        "untilAt": "Until %1",
+        "endsAt": "Ends at %1"
     },
     "fr": {
         "start": "Démarrer",
@@ -126,7 +131,12 @@ var data = {
         "layoutAbove": "Au-dessus du temps",
         "layoutNone": "Aucun bouton",
         "plusMinus": "Boutons +/− (minuteur) :",
-        "middleClick": "Clic milieu :"
+        "middleClick": "Clic milieu :",
+        "restart": "Relancer",
+        "untilTime": "Jusqu'à une heure…",
+        "untilTitle": "Décompte jusqu'à une heure",
+        "untilAt": "Jusqu'à %1",
+        "endsAt": "Fin à %1"
     },
     "es": {
         "start": "Iniciar",
