@@ -165,6 +165,19 @@ PlasmoidItem {
     // Translations (strings.js)
     Translations { id: lang }
 
+    // Middle click anywhere on the widget = Start/Pause (Plasma convention: an applet's
+    // middle click is its quick secondary action). It must be ACCEPTED here: on the
+    // desktop, a middle click that no item takes goes to the desktop, which pastes the
+    // selection as a new note widget. Lies under the representations, which only take
+    // the left button, so it gets every middle click on the widget (desktop and panel).
+    // Turned off in the settings, the click is still accepted (and does nothing), so the
+    // desktop does not paste a note either.
+    MiddleClickArea { anchors.fill: parent }
+    component MiddleClickArea: MouseArea {
+        acceptedButtons: Qt.MiddleButton
+        onClicked: if (Plasmoid.configuration.middleClickToggle) root.toggle()
+    }
+
     // ===== Formatting =====
     function pad(n) { return n < 10 ? "0" + n : "" + n }
     // Digits: mm:ss, or hh:mm:ss from one hour (always with `withHours`).
@@ -825,6 +838,11 @@ PlasmoidItem {
     component TimerView: Item {
         implicitWidth: tvStack.implicitWidth + Kirigami.Units.largeSpacing * 2
         implicitHeight: tvStack.implicitHeight + Kirigami.Units.largeSpacing * 2
+
+        // Middle click = Start/Pause here too: in the panel popup, the view is not inside
+        // the root item, so the root's area does not cover it. First child = under the
+        // buttons and digits, which only take the left button.
+        MiddleClickArea { anchors.fill: parent }
 
         ColumnLayout {
             id: tvStack

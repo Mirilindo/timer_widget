@@ -11,6 +11,7 @@ KCM.SimpleKCM {
     property alias cfg_buttonSize: sizeSpin.value
     property alias cfg_showPlusMinus: plusMinusCheck.checked
     property alias cfg_quickStepSeconds: stepSpin.value
+    property alias cfg_middleClickToggle: middleCheck.checked
 
     Translations { id: lang }
 
@@ -52,6 +53,15 @@ KCM.SimpleKCM {
             from: 5
             to: 3600
             stepSize: 5
+        }
+
+        Item { Kirigami.FormData.isSection: true }
+
+        // Works even without buttons: it is a click on the widget itself.
+        QQC2.CheckBox {
+            id: middleCheck
+            Kirigami.FormData.label: lang.t("middleClick")
+            text: lang.t("start") + " / " + lang.t("pause")
         }
     }
 }

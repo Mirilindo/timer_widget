@@ -87,6 +87,10 @@
       <label>Step of the +/- buttons, in seconds</label>
       <default>60</default>
     </entry>
+    <entry name="middleClickToggle" type="Bool">
+      <label>Middle click on the widget starts / pauses</label>
+      <default>true</default>
+    </entry>
 
     <!-- ===== Countdowns (right-click / launch menu) ===== -->
     <entry name="presetDurations" type="String">

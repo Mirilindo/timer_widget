@@ -64,6 +64,9 @@ du bureau ou du panneau et ajoutez-le de nouveau (les réglages repartent des no
   that ended while Plasma was not running goes back to its duration without a sound (the
   notification, if enabled, says when it ended). A running stopwatch started more than
   12 hours earlier is reset.
+- New: a middle click on the widget starts or pauses it (it can be turned off on the
+  *Buttons* page).
+- Fixed: on the desktop, a middle click on the widget pasted the selection as a new note.
 - Changed: on the desktop, the digits are always shown as hh:mm:ss, so the widget no longer
   grows to the right when the time goes past one hour.
 - Fixed: the buttons beside the digits were slightly too high.
@@ -75,6 +78,10 @@ du bureau ou du panneau et ajoutez-le de nouveau (les réglages repartent des no
   redémarre. Un minuteur terminé pendant que Plasma était arrêté revient à sa durée sans son
   (la notification, si elle est activée, dit quand il s'est terminé). Un chronomètre en marche
   lancé il y a plus de 12 heures est remis à zéro.
+- Nouveau : un clic milieu sur le widget le démarre ou le met en pause (désactivable dans la
+  page *Buttons*).
+- Corrigé : sur le bureau, un clic milieu sur le widget collait la sélection dans une nouvelle
+  note.
 - Modifié : sur le bureau, les chiffres sont toujours affichés en hh:mm:ss, pour que le widget
   ne grandisse plus vers la droite quand le temps passe une heure.
 - Corrigé : les boutons à côté des chiffres étaient un peu trop hauts.
