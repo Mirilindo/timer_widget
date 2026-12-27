@@ -79,8 +79,7 @@ KCM.SimpleKCM {
         // --- Overtime ---
         QQC2.CheckBox {
             id: overtimeCheck
-            Kirigami.FormData.label: lang.t("overtime")
-            text: "−00:42"
+            text: lang.t("overtime")
         }
     }
 }

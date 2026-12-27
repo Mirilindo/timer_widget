@@ -49,6 +49,10 @@ PlasmoidItem {
     // The current countdown was started by the "+1 min" notification button: its end
     // notification says "1 min", not the picked duration and its name.
     property bool snoozed: false
+    // Length of the current run in seconds: the picked duration, plus or minus what was changed
+    // since (+/- buttons, wheel during a pause). Given in the end notification. Not saved:
+    // after a Plasma restart, the picked duration, or the time left if it is longer.
+    property int runLength: 0
     // Overtime (option, off by default): the countdown reached zero and keeps counting, shown
     // as a negative time. `remaining` stays 0 and endTime keeps the moment it hit zero;
     // overtimeSecs = whole seconds since then. Can be paused and resumed; ends with Reset,
@@ -104,6 +108,7 @@ PlasmoidItem {
         root.remaining = root.target
         root.targetName = Plasmoid.configuration.lastDurationName
         root.restoreRunState()
+        root.runLength = root.total
         root.rebuildPresets()
     }
 
@@ -204,6 +209,7 @@ PlasmoidItem {
             ? lang.tr("notifTitleNamed", root.targetName)
             : lang.t("notifTitle")
         doneNotification.text = lang.tr("endedAt", root.fmtClock(endMs))
+        root.setNotificationActions(until)
         doneNotification.sendEvent()
     }
     // Clock time of an epoch in ms, in the user's short format (15:30, 3:30 PM).
@@ -277,6 +283,7 @@ PlasmoidItem {
         if (root.remaining <= 0) {
             // A new run of the picked duration (not a resume).
             root.snoozed = false
+            root.runLength = root.target
             root.total = root.target
             root.remaining = root.target
         }
@@ -331,6 +338,7 @@ PlasmoidItem {
         root.overtime = false
         root.overtimeSecs = 0
         root.endTime = 0
+        root.runLength = root.target
         root.total = root.target
         root.remaining = root.target
         root.elapsedMs = 0
@@ -347,6 +355,7 @@ PlasmoidItem {
         root.setMode(0)
         root.reset()
         root.target = s
+        root.runLength = s
         root.total = s
         root.remaining = s
         root.targetName = name ? name : ""
@@ -392,11 +401,13 @@ PlasmoidItem {
             ? Math.max(0, Math.ceil((root.endTime - Date.now()) / 1000))
             : root.remaining
         var v = Math.max(0, base + delta)
+        root.runLength += v - base
         // From 00:00 (stopped), + starts a new run of that time, like the "+1 min"
         // notification button: full ring, and its end notification says that time, not
         // the picked duration (Reset still goes back to the picked duration).
         if ((wasOvertime || !root.running) && base <= 0 && v > 0) {
             root.total = v
+            root.runLength = v
             root.snoozed = true
             root.untilMode = false
         }
@@ -449,6 +460,7 @@ PlasmoidItem {
         var v = base + unit * steps
         if (atRest) {
             root.target = v
+            root.runLength = v
             root.total = v
             root.remaining = v
             // The duration no longer matches a named timer, nor a "+1 min" or "until" run.
@@ -458,6 +470,7 @@ PlasmoidItem {
             saveDurationTimer.restart()
         } else {
             root.remaining = v
+            root.runLength += v - base
             if (v > root.total) root.total = v
             root.saveRunState()
         }
@@ -485,7 +498,8 @@ PlasmoidItem {
                 : lang.t("notifTitle")
             doneNotification.text = root.untilMode
                 ? lang.tr("untilAt", root.fmtClock(root.untilEnd))
-                : root.snoozed ? root.fmtLong(root.total) : root.fmtLong(root.target)
+                : root.fmtLong(root.runLength)
+            root.setNotificationActions(root.untilMode)
             doneNotification.sendEvent()
         }
     }
@@ -540,16 +554,22 @@ PlasmoidItem {
         // Buttons in the end notification. They do nothing if a countdown is running or
         // paused, nor in stopwatch mode (an old notification must not change what was
         // started since). They do work during overtime.
-        actions: [
-            NotificationAction {
-                label: "+" + root.fmtLong(60)
-                onActivated: root.snoozeOneMinute()
-            },
-            NotificationAction {
-                label: lang.t("restart")
-                onActivated: root.restartCountdown()
-            }
-        ]
+        actions: [plusAction, restartAction]
+    }
+    NotificationAction {
+        id: plusAction
+        label: "+" + root.fmtLong(60)
+        onActivated: root.snoozeOneMinute()
+    }
+    NotificationAction {
+        id: restartAction
+        label: lang.t("restart")
+        onActivated: root.restartCountdown()
+    }
+    // No "Restart" after an "until a time" countdown: that time is past, and the picked
+    // duration has nothing to do with it.
+    function setNotificationActions(until) {
+        doneNotification.actions = until ? [plusAction] : [plusAction, restartAction]
     }
     readonly property bool canRelaunch: !root.chrono
         && (root.overtime || (!root.running && !root.paused))
@@ -560,6 +580,7 @@ PlasmoidItem {
         root.overtime = false
         root.overtimeSecs = 0
         root.total = 60
+        root.runLength = 60
         root.remaining = 60
         root.start()
         root.snoozed = true
@@ -606,7 +627,11 @@ PlasmoidItem {
 
     Connections {
         target: Plasmoid.configuration
-        function onPresetDurationsChanged() { root.rebuildPresets() }
+        function onPresetDurationsChanged() { Qt.callLater(root.rebuildPresets) }
+        // Later, not at once: these change while a menu entry, destroyed by the rebuild, is
+        // still running its handler.
+        function onLastDurationChanged() { Qt.callLater(root.rebuildPresets) }
+        function onLastDurationNameChanged() { Qt.callLater(root.rebuildPresets) }
     }
 
     // ===== Menus =====
@@ -664,6 +689,11 @@ PlasmoidItem {
         var old = root.presetActions
         var arr = []
         var list = root.parsePresets()
+        // The current duration, if it is not in the list ("Other duration…", wheel): kept as
+        // the last entry, to find it again after the stopwatch.
+        var last = Plasmoid.configuration.lastDuration
+        if (last > 0 && !list.some(function (p) { return p && parseInt(p.s) === last }))
+            list.push({ s: last, n: Plasmoid.configuration.lastDurationName })
         for (var i = 0; i < list.length; i++) {
             if (!list[i]) continue
             var s = parseInt(list[i].s) || 0
@@ -742,6 +772,15 @@ PlasmoidItem {
             box.value = v === box.from ? box.from + 1 : box.from
             box.value = v
         }
+        // Selects a box's digits, so that typing replaces them. The boxes do it when they get
+        // the focus (Tab); needed here too, since on a second opening the box still has it.
+        function selectBox(box) {
+            box.forceActiveFocus()
+            if (box.contentItem && box.contentItem.selectAll) box.contentItem.selectAll()
+        }
+        component TimeBox: QQC2.SpinBox {
+            onActiveFocusChanged: if (activeFocus && contentItem && contentItem.selectAll) contentItem.selectAll()
+        }
         function openWith(sec) {
             setTimeWindow.until = false
             inH.value = Math.floor(sec / 3600)
@@ -750,7 +789,7 @@ PlasmoidItem {
             setTimeWindow.visible = true
             setTimeWindow.raise()
             setTimeWindow.requestActivate()
-            inM.forceActiveFocus()
+            setTimeWindow.selectBox(inM)
         }
         // Proposed time: in about 30 minutes, rounded up to 5 minutes.
         function openUntil() {
@@ -763,7 +802,7 @@ PlasmoidItem {
             setTimeWindow.visible = true
             setTimeWindow.raise()
             setTimeWindow.requestActivate()
-            inH.forceActiveFocus()
+            setTimeWindow.selectBox(inH)
         }
         function accept() {
             if (setTimeWindow.until) {
@@ -798,13 +837,13 @@ PlasmoidItem {
                 Layout.alignment: Qt.AlignHCenter
                 spacing: Kirigami.Units.smallSpacing
                 // Clock time: hours 0-23, two-digit minutes, no seconds, "15 : 05".
-                QQC2.SpinBox {
+                TimeBox {
                     id: inH; from: 0; to: setTimeWindow.until ? 23 : 99
                     wrap: setTimeWindow.until
                 }
                 QQC2.Label { text: setTimeWindow.until ? ":" : "h" }
                 Item { implicitWidth: Kirigami.Units.largeSpacing; visible: !setTimeWindow.until }
-                QQC2.SpinBox {
+                TimeBox {
                     id: inM; from: 0; to: 59
                     wrap: setTimeWindow.until
                     textFromValue: function (v, locale) {
@@ -813,7 +852,7 @@ PlasmoidItem {
                 }
                 QQC2.Label { text: "min"; visible: !setTimeWindow.until }
                 Item { implicitWidth: Kirigami.Units.largeSpacing; visible: !setTimeWindow.until }
-                QQC2.SpinBox { id: inS; from: 0; to: 59; visible: !setTimeWindow.until }
+                TimeBox { id: inS; from: 0; to: 59; visible: !setTimeWindow.until }
                 QQC2.Label { text: "s"; visible: !setTimeWindow.until }
             }
 

@@ -15,7 +15,7 @@ var data = {
         "setTimeTitle": "Set the timer",
         "ok": "OK",
         "cancel": "Cancel",
-        "fontSize": "Font size:",
+        "fontSize": "Font size (desktop and popup):",
         "fontFamily": "Font:",
         "textColor": "Text color:",
         "defaultFont": "Default",
@@ -75,7 +75,7 @@ var data = {
         "wheelHint": "Scroll on a digit to change it",
         "mouseWheel": "Mouse wheel:",
         "wheelOption": "Change the digit under the pointer",
-        "overtime": "Keep counting after zero:"
+        "overtime": "Keep counting after zero (−00:42)"
     },
     "fr": {
         "start": "Démarrer",
@@ -84,7 +84,7 @@ var data = {
         "setTimeTitle": "Régler le minuteur",
         "ok": "OK",
         "cancel": "Annuler",
-        "fontSize": "Taille de police :",
+        "fontSize": "Taille de police (bureau et bulle) :",
         "fontFamily": "Police :",
         "textColor": "Couleur du texte :",
         "defaultFont": "Par défaut",
@@ -144,7 +144,7 @@ var data = {
         "wheelHint": "Molette sur un chiffre pour le changer",
         "mouseWheel": "Molette :",
         "wheelOption": "Changer le chiffre sous le pointeur",
-        "overtime": "Continuer après zéro :"
+        "overtime": "Continuer après zéro (−00:42)"
     },
     "es": {
         "start": "Iniciar",
@@ -153,7 +153,7 @@ var data = {
         "setTimeTitle": "Ajustar el temporizador",
         "ok": "Aceptar",
         "cancel": "Cancelar",
-        "fontSize": "Tamaño de letra:",
+        "fontSize": "Tamaño de letra (escritorio y ventana emergente):",
         "fontFamily": "Fuente:",
         "textColor": "Color del texto:",
         "defaultFont": "Predeterminada",
@@ -213,7 +213,7 @@ var data = {
         "wheelHint": "Usa la rueda sobre una cifra para cambiarla",
         "mouseWheel": "Rueda del ratón:",
         "wheelOption": "Cambiar la cifra bajo el puntero",
-        "overtime": "Seguir contando después de cero:"
+        "overtime": "Seguir contando después de cero (−00:42)"
     },
     "de": {
         "start": "Start",
@@ -222,7 +222,7 @@ var data = {
         "setTimeTitle": "Timer einstellen",
         "ok": "OK",
         "cancel": "Abbrechen",
-        "fontSize": "Schriftgröße:",
+        "fontSize": "Schriftgröße (Arbeitsfläche und Aufklappfenster):",
         "fontFamily": "Schriftart:",
         "textColor": "Textfarbe:",
         "defaultFont": "Standard",
@@ -282,7 +282,7 @@ var data = {
         "wheelHint": "Mausrad über einer Ziffer ändert sie",
         "mouseWheel": "Mausrad:",
         "wheelOption": "Ziffer unter dem Zeiger ändern",
-        "overtime": "Nach null weiterzählen:"
+        "overtime": "Nach null weiterzählen (−00:42)"
     },
     "pt": {
         "start": "Iniciar",
@@ -291,7 +291,7 @@ var data = {
         "setTimeTitle": "Definir o temporizador",
         "ok": "OK",
         "cancel": "Cancelar",
-        "fontSize": "Tamanho da letra:",
+        "fontSize": "Tamanho da letra (ambiente de trabalho e janela instantânea):",
         "fontFamily": "Tipo de letra:",
         "textColor": "Cor do texto:",
         "defaultFont": "Predefinido",
@@ -351,7 +351,7 @@ var data = {
         "wheelHint": "Use a roda do rato sobre um algarismo para o alterar",
         "mouseWheel": "Roda do rato:",
         "wheelOption": "Alterar o algarismo sob o ponteiro",
-        "overtime": "Continuar a contar depois de zero:"
+        "overtime": "Continuar a contar depois de zero (−00:42)"
     },
     "it": {
         "start": "Avvia",
@@ -360,7 +360,7 @@ var data = {
         "setTimeTitle": "Imposta il timer",
         "ok": "OK",
         "cancel": "Annulla",
-        "fontSize": "Dimensione carattere:",
+        "fontSize": "Dimensione carattere (desktop e finestra a comparsa):",
         "fontFamily": "Carattere:",
         "textColor": "Colore del testo:",
         "defaultFont": "Predefinito",
@@ -420,7 +420,7 @@ var data = {
         "wheelHint": "Usa la rotellina su una cifra per cambiarla",
         "mouseWheel": "Rotellina:",
         "wheelOption": "Cambia la cifra sotto il puntatore",
-        "overtime": "Continua a contare dopo lo zero:"
+        "overtime": "Continua a contare dopo lo zero (−00:42)"
     },
     "nl": {
         "start": "Starten",
@@ -429,7 +429,7 @@ var data = {
         "setTimeTitle": "Timer instellen",
         "ok": "OK",
         "cancel": "Annuleren",
-        "fontSize": "Lettergrootte:",
+        "fontSize": "Lettergrootte (bureaublad en pop-up):",
         "fontFamily": "Lettertype:",
         "textColor": "Tekstkleur:",
         "defaultFont": "Standaard",
@@ -489,7 +489,7 @@ var data = {
         "wheelHint": "Scroll op een cijfer om het te wijzigen",
         "mouseWheel": "Muiswiel:",
         "wheelOption": "Het cijfer onder de aanwijzer wijzigen",
-        "overtime": "Doortellen na nul:"
+        "overtime": "Doortellen na nul (−00:42)"
     },
     "pl": {
         "start": "Start",
@@ -498,7 +498,7 @@ var data = {
         "setTimeTitle": "Ustaw minutnik",
         "ok": "OK",
         "cancel": "Anuluj",
-        "fontSize": "Rozmiar czcionki:",
+        "fontSize": "Rozmiar czcionki (pulpit i okienko):",
         "fontFamily": "Czcionka:",
         "textColor": "Kolor tekstu:",
         "defaultFont": "Domyślna",
@@ -558,7 +558,7 @@ var data = {
         "wheelHint": "Przewiń kółkiem nad cyfrą, aby ją zmienić",
         "mouseWheel": "Kółko myszy:",
         "wheelOption": "Zmień cyfrę pod wskaźnikiem",
-        "overtime": "Licz dalej po zerze:"
+        "overtime": "Licz dalej po zerze (−00:42)"
     },
     "ru": {
         "start": "Старт",
@@ -567,7 +567,7 @@ var data = {
         "setTimeTitle": "Настройка таймера",
         "ok": "ОК",
         "cancel": "Отмена",
-        "fontSize": "Размер шрифта:",
+        "fontSize": "Размер шрифта (рабочий стол и всплывающее окно):",
         "fontFamily": "Шрифт:",
         "textColor": "Цвет текста:",
         "defaultFont": "По умолчанию",
@@ -627,7 +627,7 @@ var data = {
         "wheelHint": "Прокрутите колесо над цифрой, чтобы изменить её",
         "mouseWheel": "Колесо мыши:",
         "wheelOption": "Изменять цифру под указателем",
-        "overtime": "Продолжать отсчёт после нуля:"
+        "overtime": "Продолжать отсчёт после нуля (−00:42)"
     },
     "uk": {
         "start": "Старт",
@@ -636,7 +636,7 @@ var data = {
         "setTimeTitle": "Налаштування таймера",
         "ok": "Гаразд",
         "cancel": "Скасувати",
-        "fontSize": "Розмір шрифту:",
+        "fontSize": "Розмір шрифту (стільниця і спливне вікно):",
         "fontFamily": "Шрифт:",
         "textColor": "Колір тексту:",
         "defaultFont": "Типовий",
@@ -696,7 +696,7 @@ var data = {
         "wheelHint": "Прокрутіть коліщатко над цифрою, щоб змінити її",
         "mouseWheel": "Коліщатко миші:",
         "wheelOption": "Змінювати цифру під вказівником",
-        "overtime": "Продовжувати відлік після нуля:"
+        "overtime": "Продовжувати відлік після нуля (−00:42)"
     },
     "sv": {
         "start": "Starta",
@@ -705,7 +705,7 @@ var data = {
         "setTimeTitle": "Ställ in timern",
         "ok": "OK",
         "cancel": "Avbryt",
-        "fontSize": "Teckenstorlek:",
+        "fontSize": "Teckenstorlek (skrivbord och popup):",
         "fontFamily": "Teckensnitt:",
         "textColor": "Textfärg:",
         "defaultFont": "Standard",
@@ -765,7 +765,7 @@ var data = {
         "wheelHint": "Scrolla på en siffra för att ändra den",
         "mouseWheel": "Mushjul:",
         "wheelOption": "Ändra siffran under pekaren",
-        "overtime": "Fortsätt räkna efter noll:"
+        "overtime": "Fortsätt räkna efter noll (−00:42)"
     },
     "da": {
         "start": "Start",
@@ -774,7 +774,7 @@ var data = {
         "setTimeTitle": "Indstil timeren",
         "ok": "OK",
         "cancel": "Annullér",
-        "fontSize": "Skriftstørrelse:",
+        "fontSize": "Skriftstørrelse (skrivebord og pop op):",
         "fontFamily": "Skrifttype:",
         "textColor": "Tekstfarve:",
         "defaultFont": "Standard",
@@ -834,7 +834,7 @@ var data = {
         "wheelHint": "Rul på et ciffer for at ændre det",
         "mouseWheel": "Musehjul:",
         "wheelOption": "Skift cifferet under markøren",
-        "overtime": "Fortsæt med at tælle efter nul:"
+        "overtime": "Fortsæt med at tælle efter nul (−00:42)"
     },
     "fi": {
         "start": "Aloita",
@@ -843,7 +843,7 @@ var data = {
         "setTimeTitle": "Aseta ajastin",
         "ok": "OK",
         "cancel": "Peruuta",
-        "fontSize": "Fonttikoko:",
+        "fontSize": "Fonttikoko (työpöytä ja ponnahdusikkuna):",
         "fontFamily": "Fontti:",
         "textColor": "Tekstin väri:",
         "defaultFont": "Oletus",
@@ -903,7 +903,7 @@ var data = {
         "wheelHint": "Vieritä numeron päällä muuttaaksesi sitä",
         "mouseWheel": "Hiiren rulla:",
         "wheelOption": "Muuta osoittimen alla olevaa numeroa",
-        "overtime": "Jatka laskentaa nollan jälkeen:"
+        "overtime": "Jatka laskentaa nollan jälkeen (−00:42)"
     },
     "el": {
         "start": "Έναρξη",
@@ -912,7 +912,7 @@ var data = {
         "setTimeTitle": "Ρύθμιση χρονομέτρου",
         "ok": "Εντάξει",
         "cancel": "Άκυρο",
-        "fontSize": "Μέγεθος γραμματοσειράς:",
+        "fontSize": "Μέγεθος γραμματοσειράς (επιφάνεια εργασίας και αναδυόμενο παράθυρο):",
         "fontFamily": "Γραμματοσειρά:",
         "textColor": "Χρώμα κειμένου:",
         "defaultFont": "Προεπιλογή",
@@ -972,7 +972,7 @@ var data = {
         "wheelHint": "Κύλιση πάνω σε ένα ψηφίο για να το αλλάξετε",
         "mouseWheel": "Ροδέλα ποντικιού:",
         "wheelOption": "Αλλαγή του ψηφίου κάτω από τον δείκτη",
-        "overtime": "Συνέχιση μέτρησης μετά το μηδέν:"
+        "overtime": "Συνέχιση μέτρησης μετά το μηδέν (−00:42)"
     },
     "cs": {
         "start": "Spustit",
@@ -981,7 +981,7 @@ var data = {
         "setTimeTitle": "Nastavit časovač",
         "ok": "OK",
         "cancel": "Zrušit",
-        "fontSize": "Velikost písma:",
+        "fontSize": "Velikost písma (plocha a vyskakovací okno):",
         "fontFamily": "Písmo:",
         "textColor": "Barva textu:",
         "defaultFont": "Výchozí",
@@ -1041,7 +1041,7 @@ var data = {
         "wheelHint": "Kolečkem nad číslicí ji změníte",
         "mouseWheel": "Kolečko myši:",
         "wheelOption": "Měnit číslici pod ukazatelem",
-        "overtime": "Pokračovat v počítání po nule:"
+        "overtime": "Pokračovat v počítání po nule (−00:42)"
     },
     "sk": {
         "start": "Spustiť",
@@ -1050,7 +1050,7 @@ var data = {
         "setTimeTitle": "Nastaviť časovač",
         "ok": "OK",
         "cancel": "Zrušiť",
-        "fontSize": "Veľkosť písma:",
+        "fontSize": "Veľkosť písma (plocha a vyskakovacie okno):",
         "fontFamily": "Písmo:",
         "textColor": "Farba textu:",
         "defaultFont": "Predvolené",
@@ -1110,7 +1110,7 @@ var data = {
         "wheelHint": "Kolieskom nad číslicou ju zmeníte",
         "mouseWheel": "Koliesko myši:",
         "wheelOption": "Meniť číslicu pod ukazovateľom",
-        "overtime": "Pokračovať v počítaní po nule:"
+        "overtime": "Pokračovať v počítaní po nule (−00:42)"
     },
     "sl": {
         "start": "Začni",
@@ -1119,7 +1119,7 @@ var data = {
         "setTimeTitle": "Nastavi časovnik",
         "ok": "V redu",
         "cancel": "Prekliči",
-        "fontSize": "Velikost pisave:",
+        "fontSize": "Velikost pisave (namizje in pojavno okno):",
         "fontFamily": "Pisava:",
         "textColor": "Barva besedila:",
         "defaultFont": "Privzeto",
@@ -1179,7 +1179,7 @@ var data = {
         "wheelHint": "Z vrtenjem kolesca nad števko jo spremenite",
         "mouseWheel": "Kolesce miške:",
         "wheelOption": "Spremeni števko pod kazalcem",
-        "overtime": "Nadaljuj štetje po ničli:"
+        "overtime": "Nadaljuj štetje po ničli (−00:42)"
     },
     "hr": {
         "start": "Pokreni",
@@ -1188,7 +1188,7 @@ var data = {
         "setTimeTitle": "Postavi mjerač vremena",
         "ok": "U redu",
         "cancel": "Odustani",
-        "fontSize": "Veličina fonta:",
+        "fontSize": "Veličina fonta (radna površina i skočni prozor):",
         "fontFamily": "Font:",
         "textColor": "Boja teksta:",
         "defaultFont": "Zadano",
@@ -1248,7 +1248,7 @@ var data = {
         "wheelHint": "Kotačićem iznad znamenke mijenjate je",
         "mouseWheel": "Kotačić miša:",
         "wheelOption": "Mijenjaj znamenku ispod pokazivača",
-        "overtime": "Nastavi brojati nakon nule:"
+        "overtime": "Nastavi brojati nakon nule (−00:42)"
     },
     "bg": {
         "start": "Старт",
@@ -1257,7 +1257,7 @@ var data = {
         "setTimeTitle": "Настройка на таймера",
         "ok": "Добре",
         "cancel": "Отказ",
-        "fontSize": "Размер на шрифта:",
+        "fontSize": "Размер на шрифта (работен плот и изскачащ прозорец):",
         "fontFamily": "Шрифт:",
         "textColor": "Цвят на текста:",
         "defaultFont": "По подразбиране",
@@ -1317,7 +1317,7 @@ var data = {
         "wheelHint": "Превъртете колелцето над цифра, за да я промените",
         "mouseWheel": "Колелце на мишката:",
         "wheelOption": "Промяна на цифрата под показалеца",
-        "overtime": "Продължаване на броенето след нулата:"
+        "overtime": "Продължаване на броенето след нулата (−00:42)"
     },
     "ro": {
         "start": "Pornește",
@@ -1326,7 +1326,7 @@ var data = {
         "setTimeTitle": "Setează cronometrul",
         "ok": "OK",
         "cancel": "Anulează",
-        "fontSize": "Dimensiunea fontului:",
+        "fontSize": "Dimensiunea fontului (birou și fereastră pop-up):",
         "fontFamily": "Font:",
         "textColor": "Culoarea textului:",
         "defaultFont": "Implicit",
@@ -1386,7 +1386,7 @@ var data = {
         "wheelHint": "Derulați pe o cifră pentru a o schimba",
         "mouseWheel": "Rotița mouse-ului:",
         "wheelOption": "Schimbă cifra de sub cursor",
-        "overtime": "Continuă numărarea după zero:"
+        "overtime": "Continuă numărarea după zero (−00:42)"
     },
     "hu": {
         "start": "Indítás",
@@ -1395,7 +1395,7 @@ var data = {
         "setTimeTitle": "Időzítő beállítása",
         "ok": "OK",
         "cancel": "Mégse",
-        "fontSize": "Betűméret:",
+        "fontSize": "Betűméret (asztal és felugró ablak):",
         "fontFamily": "Betűtípus:",
         "textColor": "Szövegszín:",
         "defaultFont": "Alapértelmezett",
@@ -1455,7 +1455,7 @@ var data = {
         "wheelHint": "Görgessen egy számjegy fölött a módosításához",
         "mouseWheel": "Egérgörgő:",
         "wheelOption": "A mutató alatti számjegy módosítása",
-        "overtime": "Számlálás folytatása nulla után:"
+        "overtime": "Számlálás folytatása nulla után (−00:42)"
     },
     "et": {
         "start": "Alusta",
@@ -1464,7 +1464,7 @@ var data = {
         "setTimeTitle": "Taimeri seadistamine",
         "ok": "Sobib",
         "cancel": "Loobu",
-        "fontSize": "Fondi suurus:",
+        "fontSize": "Fondi suurus (töölaud ja hüpikaken):",
         "fontFamily": "Font:",
         "textColor": "Teksti värv:",
         "defaultFont": "Vaikimisi",
@@ -1524,7 +1524,7 @@ var data = {
         "wheelHint": "Keri numbri kohal, et seda muuta",
         "mouseWheel": "Hiireratas:",
         "wheelOption": "Muuda kursori all olevat numbrit",
-        "overtime": "Jätka loendamist pärast nulli:"
+        "overtime": "Jätka loendamist pärast nulli (−00:42)"
     },
     "lv": {
         "start": "Sākt",
@@ -1533,7 +1533,7 @@ var data = {
         "setTimeTitle": "Iestatīt taimeri",
         "ok": "Labi",
         "cancel": "Atcelt",
-        "fontSize": "Fonta izmērs:",
+        "fontSize": "Fonta izmērs (darbvirsma un uznirstošais logs):",
         "fontFamily": "Fonts:",
         "textColor": "Teksta krāsa:",
         "defaultFont": "Noklusējuma",
@@ -1593,7 +1593,7 @@ var data = {
         "wheelHint": "Ritiniet virs cipara, lai to mainītu",
         "mouseWheel": "Peles ritenītis:",
         "wheelOption": "Mainīt ciparu zem rādītāja",
-        "overtime": "Turpināt skaitīt pēc nulles:"
+        "overtime": "Turpināt skaitīt pēc nulles (−00:42)"
     },
     "lt": {
         "start": "Pradėti",
@@ -1602,7 +1602,7 @@ var data = {
         "setTimeTitle": "Nustatyti laikmatį",
         "ok": "Gerai",
         "cancel": "Atšaukti",
-        "fontSize": "Šrifto dydis:",
+        "fontSize": "Šrifto dydis (darbalaukis ir iškylantysis langas):",
         "fontFamily": "Šriftas:",
         "textColor": "Teksto spalva:",
         "defaultFont": "Numatytasis",
@@ -1662,7 +1662,7 @@ var data = {
         "wheelHint": "Slinkite virš skaitmens, kad jį pakeistumėte",
         "mouseWheel": "Pelės ratukas:",
         "wheelOption": "Keisti skaitmenį po žymekliu",
-        "overtime": "Tęsti skaičiavimą po nulio:"
+        "overtime": "Tęsti skaičiavimą po nulio (−00:42)"
     },
     "mt": {
         "start": "Ibda",
@@ -1671,7 +1671,7 @@ var data = {
         "setTimeTitle": "Issettja t-timer",
         "ok": "OK",
         "cancel": "Ikkanċella",
-        "fontSize": "Daqs tat-tipa:",
+        "fontSize": "Daqs tat-tipa (desktop u popup):",
         "fontFamily": "Tipa:",
         "textColor": "Kulur tat-test:",
         "defaultFont": "Awtomatiku",
@@ -1731,7 +1731,7 @@ var data = {
         "wheelHint": "Dawwar ir-rota fuq ċifra biex tibdilha",
         "mouseWheel": "Ir-rota tal-maws:",
         "wheelOption": "Ibdel iċ-ċifra taħt il-pointer",
-        "overtime": "Kompli għodd wara ż-żero:"
+        "overtime": "Kompli għodd wara ż-żero (−00:42)"
     },
     "ga": {
         "start": "Tosaigh",
@@ -1740,7 +1740,7 @@ var data = {
         "setTimeTitle": "Socraigh an t-amadóir",
         "ok": "Ceart go leor",
         "cancel": "Cealaigh",
-        "fontSize": "Clómhéid:",
+        "fontSize": "Clómhéid (deasc agus preabfhuinneog):",
         "fontFamily": "Cló:",
         "textColor": "Dath an téacs:",
         "defaultFont": "Réamhshocrú",
@@ -1800,6 +1800,6 @@ var data = {
         "wheelHint": "Scrollaigh ar dhigit chun é a athrú",
         "mouseWheel": "Roth na luiche:",
         "wheelOption": "Athraigh an digit faoin bpointeoir",
-        "overtime": "Lean ar an gcomhaireamh tar éis nialais:"
+        "overtime": "Lean ar an gcomhaireamh tar éis nialais (−00:42)"
     }
 }
