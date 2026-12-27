@@ -40,7 +40,7 @@ In a panel (the time, the default):
 
 ![In a panel](screenshots/panel.png)
 
-Click it to open the full timer (here with the "icon, then the time once started" panel choice):
+Click it to open the full timer:
 
 ![Popup](screenshots/popup.png)
 
