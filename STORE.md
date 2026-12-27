@@ -55,9 +55,8 @@ minuteur à l'arrêt pour le changer (de 1 s à 10 h) ; menu clic droit avec vos
 (« Minuteur 15 min »), une durée libre, un décompte jusqu'à une heure (« Jusqu'à une heure… ») et
 « Lancer le chronomètre » ; éditeur de durées hh:mm:ss avec noms et ordre ; mémorise le mode et la
 dernière durée, et garde un minuteur ou un chronomètre en marche ou en pause quand Plasma
-redémarre ; dans un
-panneau : le temps, l'icône avec un anneau ou une barre de progression, ou l'icône au repos puis le
-temps une fois lancé ; quatre dispositions de boutons, texte et taille réglables, boutons +/− en
+redémarre ; dans un panneau : le temps, l'icône avec un anneau ou une barre de progression, ou
+l'icône au repos puis le temps une fois lancé ; quatre dispositions de boutons, texte et taille réglables, boutons +/− en
 option ; couleur d'alerte en fin de minuteur ; son de fin personnalisable + notification avec
 boutons « +1 min » et « Relancer », et décompte qui peut continuer après zéro (−00:42) ;
 26 langues (anglais et français relus, les autres traduites automatiquement : vos corrections
@@ -66,44 +65,49 @@ sont les bienvenues sur GitHub).
 Mise à jour depuis la 1.2 ou avant : l'identifiant du widget a changé, retirez l'ancien Big Timer
 du bureau ou du panneau et ajoutez-le de nouveau (les réglages repartent des nouveaux défauts).
 
-## Changelog — next version
+## Changelog — v1.5
 - New: a countdown can keep counting after zero, as a negative time (−00:42), to see how long
   ago it ended. Off by default, on the *End of countdown* page. The sound and the notification
   still come at zero; Pause freezes the time, Reset goes back to your duration, and + starts a
-  new countdown of that time.
+  new countdown of the time it adds (1 min by default).
 - Changed: picking a duration in the menu, or with "Other duration…", now starts it at once.
-  To prepare a countdown without starting it, use Reset, then the wheel or the + and − buttons.
+  To prepare a countdown without starting it, pick it, then Reset. On a stopped countdown, the
+  wheel and the optional + and − buttons only set the time.
 - Fixed: in "Until a time…", typing now replaces the number shown. Before, the typed digits were
   refused or added to the proposed time, so the countdown could start for another time than the
   one typed. The boxes of "Other duration…" work the same way.
 - Fixed: the end notification gives the real length of the countdown when time was added or
-  removed, no longer the picked duration.
+  removed, instead of the picked duration.
 - Changed: no "Restart" button in the notification after an "Until a time…" countdown (it
   started your usual duration).
 - Changed: a duration set with "Other duration…" or the wheel stays in the menu while it is the
   current one, so it can be picked again after the stopwatch.
 - Changed: the font size setting says that it is for the desktop and the popup (in a panel, the
   digits follow the panel).
+- The new texts are translated into the 26 languages (machine translations, except English
+  and French).
 
-### Changelog — next version (FR)
+### Changelog — v1.5 (FR)
 - Nouveau : un minuteur peut continuer après zéro, en temps négatif (−00:42), pour voir depuis
   quand il est terminé. Désactivé par défaut, dans la page *End of countdown*. Le son et la
   notification arrivent toujours à zéro ; Pause fige le temps, Réinitialiser revient à votre
-  durée, et + lance un nouveau décompte de ce temps.
+  durée, et + lance un nouveau décompte du temps qu'il ajoute (1 min par défaut).
 - Modifié : choisir une durée dans le menu, ou avec « Autre durée… », la lance maintenant
-  aussitôt. Pour préparer un minuteur sans le lancer, utilisez Réinitialiser, puis la molette ou
-  les boutons + et −.
+  aussitôt. Pour préparer un minuteur sans le lancer, choisissez-le, puis Réinitialiser. Sur un
+  minuteur à l'arrêt, la molette et les boutons + et − (en option) règlent seulement le temps.
 - Corrigé : dans « Jusqu'à une heure… », la frappe remplace maintenant le nombre affiché. Avant,
   les chiffres tapés étaient refusés ou ajoutés à l'heure proposée : le décompte pouvait partir
   pour une autre heure que celle tapée. Les cases de « Autre durée… » marchent de la même façon.
 - Corrigé : la notification de fin donne la vraie durée du décompte quand du temps a été ajouté
-  ou retiré, et non plus la durée choisie.
+  ou retiré, au lieu de la durée choisie.
 - Modifié : plus de bouton « Relancer » dans la notification après un décompte « Jusqu'à une
   heure… » (il lançait votre durée habituelle).
 - Modifié : une durée réglée avec « Autre durée… » ou à la molette reste dans le menu tant
   qu'elle est la durée en cours, pour la reprendre après le chronomètre.
 - Modifié : le réglage de la taille de police précise qu'il vaut pour le bureau et la bulle (dans
   un panneau, les chiffres suivent le panneau).
+- Les nouveaux textes sont traduits dans les 26 langues (traduction automatique, sauf anglais
+  et français).
 
 ## Changelog — v1.4
 - New: on a stopped countdown, scroll on a digit to change it (from 1 s up to 10 h). Works on
