@@ -74,7 +74,8 @@ var data = {
         "endsAt": "Ends at %1",
         "wheelHint": "Scroll on a digit to change it",
         "mouseWheel": "Mouse wheel:",
-        "wheelOption": "Change the digit under the pointer"
+        "wheelOption": "Change the digit under the pointer",
+        "overtime": "Keep counting after zero:"
     },
     "fr": {
         "start": "Démarrer",
@@ -142,7 +143,8 @@ var data = {
         "endsAt": "Fin à %1",
         "wheelHint": "Molette sur un chiffre pour le changer",
         "mouseWheel": "Molette :",
-        "wheelOption": "Changer le chiffre sous le pointeur"
+        "wheelOption": "Changer le chiffre sous le pointeur",
+        "overtime": "Continuer après zéro :"
     },
     "es": {
         "start": "Iniciar",
@@ -210,7 +212,8 @@ var data = {
         "endsAt": "Termina a las %1",
         "wheelHint": "Usa la rueda sobre una cifra para cambiarla",
         "mouseWheel": "Rueda del ratón:",
-        "wheelOption": "Cambiar la cifra bajo el puntero"
+        "wheelOption": "Cambiar la cifra bajo el puntero",
+        "overtime": "Seguir contando después de cero:"
     },
     "de": {
         "start": "Start",
@@ -278,7 +281,8 @@ var data = {
         "endsAt": "Endet um %1",
         "wheelHint": "Mausrad über einer Ziffer ändert sie",
         "mouseWheel": "Mausrad:",
-        "wheelOption": "Ziffer unter dem Zeiger ändern"
+        "wheelOption": "Ziffer unter dem Zeiger ändern",
+        "overtime": "Nach null weiterzählen:"
     },
     "pt": {
         "start": "Iniciar",
@@ -346,7 +350,8 @@ var data = {
         "endsAt": "Termina às %1",
         "wheelHint": "Use a roda do rato sobre um algarismo para o alterar",
         "mouseWheel": "Roda do rato:",
-        "wheelOption": "Alterar o algarismo sob o ponteiro"
+        "wheelOption": "Alterar o algarismo sob o ponteiro",
+        "overtime": "Continuar a contar depois de zero:"
     },
     "it": {
         "start": "Avvia",
@@ -414,7 +419,8 @@ var data = {
         "endsAt": "Termina alle %1",
         "wheelHint": "Usa la rotellina su una cifra per cambiarla",
         "mouseWheel": "Rotellina:",
-        "wheelOption": "Cambia la cifra sotto il puntatore"
+        "wheelOption": "Cambia la cifra sotto il puntatore",
+        "overtime": "Continua a contare dopo lo zero:"
     },
     "nl": {
         "start": "Starten",
@@ -482,7 +488,8 @@ var data = {
         "endsAt": "Eindigt om %1",
         "wheelHint": "Scroll op een cijfer om het te wijzigen",
         "mouseWheel": "Muiswiel:",
-        "wheelOption": "Het cijfer onder de aanwijzer wijzigen"
+        "wheelOption": "Het cijfer onder de aanwijzer wijzigen",
+        "overtime": "Doortellen na nul:"
     },
     "pl": {
         "start": "Start",
@@ -550,7 +557,8 @@ var data = {
         "endsAt": "Koniec o %1",
         "wheelHint": "Przewiń kółkiem nad cyfrą, aby ją zmienić",
         "mouseWheel": "Kółko myszy:",
-        "wheelOption": "Zmień cyfrę pod wskaźnikiem"
+        "wheelOption": "Zmień cyfrę pod wskaźnikiem",
+        "overtime": "Licz dalej po zerze:"
     },
     "ru": {
         "start": "Старт",
@@ -618,7 +626,8 @@ var data = {
         "endsAt": "Окончание в %1",
         "wheelHint": "Прокрутите колесо над цифрой, чтобы изменить её",
         "mouseWheel": "Колесо мыши:",
-        "wheelOption": "Изменять цифру под указателем"
+        "wheelOption": "Изменять цифру под указателем",
+        "overtime": "Продолжать отсчёт после нуля:"
     },
     "uk": {
         "start": "Старт",
@@ -686,7 +695,8 @@ var data = {
         "endsAt": "Закінчення о %1",
         "wheelHint": "Прокрутіть коліщатко над цифрою, щоб змінити її",
         "mouseWheel": "Коліщатко миші:",
-        "wheelOption": "Змінювати цифру під вказівником"
+        "wheelOption": "Змінювати цифру під вказівником",
+        "overtime": "Продовжувати відлік після нуля:"
     },
     "sv": {
         "start": "Starta",
@@ -754,7 +764,8 @@ var data = {
         "endsAt": "Slutar kl. %1",
         "wheelHint": "Scrolla på en siffra för att ändra den",
         "mouseWheel": "Mushjul:",
-        "wheelOption": "Ändra siffran under pekaren"
+        "wheelOption": "Ändra siffran under pekaren",
+        "overtime": "Fortsätt räkna efter noll:"
     },
     "da": {
         "start": "Start",
@@ -822,7 +833,8 @@ var data = {
         "endsAt": "Slutter kl. %1",
         "wheelHint": "Rul på et ciffer for at ændre det",
         "mouseWheel": "Musehjul:",
-        "wheelOption": "Skift cifferet under markøren"
+        "wheelOption": "Skift cifferet under markøren",
+        "overtime": "Fortsæt med at tælle efter nul:"
     },
     "fi": {
         "start": "Aloita",
@@ -890,7 +902,8 @@ var data = {
         "endsAt": "Päättyy klo %1",
         "wheelHint": "Vieritä numeron päällä muuttaaksesi sitä",
         "mouseWheel": "Hiiren rulla:",
-        "wheelOption": "Muuta osoittimen alla olevaa numeroa"
+        "wheelOption": "Muuta osoittimen alla olevaa numeroa",
+        "overtime": "Jatka laskentaa nollan jälkeen:"
     },
     "el": {
         "start": "Έναρξη",
@@ -958,7 +971,8 @@ var data = {
         "endsAt": "Λήγει στις %1",
         "wheelHint": "Κύλιση πάνω σε ένα ψηφίο για να το αλλάξετε",
         "mouseWheel": "Ροδέλα ποντικιού:",
-        "wheelOption": "Αλλαγή του ψηφίου κάτω από τον δείκτη"
+        "wheelOption": "Αλλαγή του ψηφίου κάτω από τον δείκτη",
+        "overtime": "Συνέχιση μέτρησης μετά το μηδέν:"
     },
     "cs": {
         "start": "Spustit",
@@ -1026,7 +1040,8 @@ var data = {
         "endsAt": "Konec v %1",
         "wheelHint": "Kolečkem nad číslicí ji změníte",
         "mouseWheel": "Kolečko myši:",
-        "wheelOption": "Měnit číslici pod ukazatelem"
+        "wheelOption": "Měnit číslici pod ukazatelem",
+        "overtime": "Pokračovat v počítání po nule:"
     },
     "sk": {
         "start": "Spustiť",
@@ -1094,7 +1109,8 @@ var data = {
         "endsAt": "Koniec o %1",
         "wheelHint": "Kolieskom nad číslicou ju zmeníte",
         "mouseWheel": "Koliesko myši:",
-        "wheelOption": "Meniť číslicu pod ukazovateľom"
+        "wheelOption": "Meniť číslicu pod ukazovateľom",
+        "overtime": "Pokračovať v počítaní po nule:"
     },
     "sl": {
         "start": "Začni",
@@ -1162,7 +1178,8 @@ var data = {
         "endsAt": "Konec ob %1",
         "wheelHint": "Z vrtenjem kolesca nad števko jo spremenite",
         "mouseWheel": "Kolesce miške:",
-        "wheelOption": "Spremeni števko pod kazalcem"
+        "wheelOption": "Spremeni števko pod kazalcem",
+        "overtime": "Nadaljuj štetje po ničli:"
     },
     "hr": {
         "start": "Pokreni",
@@ -1230,7 +1247,8 @@ var data = {
         "endsAt": "Završava u %1",
         "wheelHint": "Kotačićem iznad znamenke mijenjate je",
         "mouseWheel": "Kotačić miša:",
-        "wheelOption": "Mijenjaj znamenku ispod pokazivača"
+        "wheelOption": "Mijenjaj znamenku ispod pokazivača",
+        "overtime": "Nastavi brojati nakon nule:"
     },
     "bg": {
         "start": "Старт",
@@ -1298,7 +1316,8 @@ var data = {
         "endsAt": "Край в %1",
         "wheelHint": "Превъртете колелцето над цифра, за да я промените",
         "mouseWheel": "Колелце на мишката:",
-        "wheelOption": "Промяна на цифрата под показалеца"
+        "wheelOption": "Промяна на цифрата под показалеца",
+        "overtime": "Продължаване на броенето след нулата:"
     },
     "ro": {
         "start": "Pornește",
@@ -1366,7 +1385,8 @@ var data = {
         "endsAt": "Se termină la %1",
         "wheelHint": "Derulați pe o cifră pentru a o schimba",
         "mouseWheel": "Rotița mouse-ului:",
-        "wheelOption": "Schimbă cifra de sub cursor"
+        "wheelOption": "Schimbă cifra de sub cursor",
+        "overtime": "Continuă numărarea după zero:"
     },
     "hu": {
         "start": "Indítás",
@@ -1434,7 +1454,8 @@ var data = {
         "endsAt": "Vége: %1",
         "wheelHint": "Görgessen egy számjegy fölött a módosításához",
         "mouseWheel": "Egérgörgő:",
-        "wheelOption": "A mutató alatti számjegy módosítása"
+        "wheelOption": "A mutató alatti számjegy módosítása",
+        "overtime": "Számlálás folytatása nulla után:"
     },
     "et": {
         "start": "Alusta",
@@ -1502,7 +1523,8 @@ var data = {
         "endsAt": "Lõpeb kell %1",
         "wheelHint": "Keri numbri kohal, et seda muuta",
         "mouseWheel": "Hiireratas:",
-        "wheelOption": "Muuda kursori all olevat numbrit"
+        "wheelOption": "Muuda kursori all olevat numbrit",
+        "overtime": "Jätka loendamist pärast nulli:"
     },
     "lv": {
         "start": "Sākt",
@@ -1570,7 +1592,8 @@ var data = {
         "endsAt": "Beigsies %1",
         "wheelHint": "Ritiniet virs cipara, lai to mainītu",
         "mouseWheel": "Peles ritenītis:",
-        "wheelOption": "Mainīt ciparu zem rādītāja"
+        "wheelOption": "Mainīt ciparu zem rādītāja",
+        "overtime": "Turpināt skaitīt pēc nulles:"
     },
     "lt": {
         "start": "Pradėti",
@@ -1638,7 +1661,8 @@ var data = {
         "endsAt": "Baigsis %1",
         "wheelHint": "Slinkite virš skaitmens, kad jį pakeistumėte",
         "mouseWheel": "Pelės ratukas:",
-        "wheelOption": "Keisti skaitmenį po žymekliu"
+        "wheelOption": "Keisti skaitmenį po žymekliu",
+        "overtime": "Tęsti skaičiavimą po nulio:"
     },
     "mt": {
         "start": "Ibda",
@@ -1706,7 +1730,8 @@ var data = {
         "endsAt": "Jintemm fil-%1",
         "wheelHint": "Dawwar ir-rota fuq ċifra biex tibdilha",
         "mouseWheel": "Ir-rota tal-maws:",
-        "wheelOption": "Ibdel iċ-ċifra taħt il-pointer"
+        "wheelOption": "Ibdel iċ-ċifra taħt il-pointer",
+        "overtime": "Kompli għodd wara ż-żero:"
     },
     "ga": {
         "start": "Tosaigh",
@@ -1774,6 +1799,7 @@ var data = {
         "endsAt": "Críochnaíonn ag %1",
         "wheelHint": "Scrollaigh ar dhigit chun é a athrú",
         "mouseWheel": "Roth na luiche:",
-        "wheelOption": "Athraigh an digit faoin bpointeoir"
+        "wheelOption": "Athraigh an digit faoin bpointeoir",
+        "overtime": "Lean ar an gcomhaireamh tar éis nialais:"
     }
 }

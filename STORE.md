@@ -34,7 +34,7 @@ Features:
 - Four button layouts, optional text, adjustable size, optional +/− buttons
 - Warning color near the end of a countdown
 - End of countdown: bundled beep (repeatable or off) or a custom sound, plus an optional
-  notification with "+1 min" and "Restart" buttons
+  notification with "+1 min" and "Restart" buttons; can keep counting after zero (−00:42)
 - 26 languages (all official EU languages + Russian + Ukrainian); English and French are
   reviewed, the others are machine translations: corrections are welcome on GitHub
 
@@ -59,11 +59,24 @@ redémarre ; dans un
 panneau : le temps, l'icône avec un anneau ou une barre de progression, ou l'icône au repos puis le
 temps une fois lancé ; quatre dispositions de boutons, texte et taille réglables, boutons +/− en
 option ; couleur d'alerte en fin de minuteur ; son de fin personnalisable + notification avec
-boutons « +1 min » et « Relancer » ; 26 langues (anglais et français relus, les autres traduites
-automatiquement : vos corrections sont les bienvenues sur GitHub).
+boutons « +1 min » et « Relancer », et décompte qui peut continuer après zéro (−00:42) ;
+26 langues (anglais et français relus, les autres traduites automatiquement : vos corrections
+sont les bienvenues sur GitHub).
 
 Mise à jour depuis la 1.2 ou avant : l'identifiant du widget a changé, retirez l'ancien Big Timer
 du bureau ou du panneau et ajoutez-le de nouveau (les réglages repartent des nouveaux défauts).
+
+## Changelog — next version
+- New: a countdown can keep counting after zero, as a negative time (−00:42), to see how long
+  ago it ended. Off by default, on the *End of countdown* page. The sound and the notification
+  still come at zero; Pause freezes the time, Reset goes back to your duration, and + starts a
+  new countdown of that time.
+
+### Changelog — next version (FR)
+- Nouveau : un minuteur peut continuer après zéro, en temps négatif (−00:42), pour voir depuis
+  quand il est terminé. Désactivé par défaut, dans la page *End of countdown*. Le son et la
+  notification arrivent toujours à zéro ; Pause fige le temps, Réinitialiser revient à votre
+  durée, et + lance un nouveau décompte de ce temps.
 
 ## Changelog — v1.4
 - New: on a stopped countdown, scroll on a digit to change it (from 1 s up to 10 h). Works on

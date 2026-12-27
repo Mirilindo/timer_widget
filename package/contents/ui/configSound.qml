@@ -10,6 +10,7 @@ KCM.SimpleKCM {
 
     property alias cfg_beepCount: beepSpin.value
     property alias cfg_showNotification: notifCheck.checked
+    property alias cfg_overtimeEnabled: overtimeCheck.checked
     property string cfg_customSoundPath
 
     Translations { id: lang }
@@ -73,6 +74,13 @@ KCM.SimpleKCM {
             id: notifCheck
             Kirigami.FormData.label: lang.t("notification")
             text: lang.t("show")
+        }
+
+        // --- Overtime ---
+        QQC2.CheckBox {
+            id: overtimeCheck
+            Kirigami.FormData.label: lang.t("overtime")
+            text: "−00:42"
         }
     }
 }

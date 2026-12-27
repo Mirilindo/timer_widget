@@ -49,6 +49,12 @@ PlasmoidItem {
     // The current countdown was started by the "+1 min" notification button: its end
     // notification says "1 min", not the picked duration and its name.
     property bool snoozed: false
+    // Overtime (option, off by default): the countdown reached zero and keeps counting, shown
+    // as a negative time. `remaining` stays 0 and endTime keeps the moment it hit zero;
+    // overtimeSecs = whole seconds since then. Can be paused and resumed; ends with Reset,
+    // + (a new countdown of that time), the notification buttons or a choice in the menu.
+    property bool overtime: false
+    property int overtimeSecs: 0
 
     // Stopwatch.
     // elapsedMs    = time accumulated by finished run segments (the paused value);
@@ -59,7 +65,8 @@ PlasmoidItem {
     property int elapsed: 0
 
     // Seconds shown by the digits and the tooltip, whatever the mode.
-    readonly property int shown: root.chrono ? root.elapsed : root.remaining
+    readonly property int shown: root.chrono ? root.elapsed
+        : root.overtime ? -root.overtimeSecs : root.remaining
     // Something has happened since the last reset (drives the compact ring/bar).
     readonly property bool active: root.chrono
         ? (root.running || root.paused || root.elapsed > 0)
@@ -107,7 +114,8 @@ PlasmoidItem {
     //    duration WITHOUT a sound, with a silent notification saying when it ended;
     //  - a running stopwatch resumes (the time away counts), unless it would then show
     //    12 h or more (counted on the time shown, pauses excluded): it is reset;
-    //  - a paused countdown or stopwatch stays paused at the same time.
+    //  - a paused countdown or stopwatch stays paused at the same time;
+    //  - overtime resumes too (the time away counts), with the stopwatch's 12 h limit.
     readonly property double maxStopwatchResumeMs: 12 * 3600 * 1000
     // Written on each start / pause / reset / time change, never every second. Reads the
     // mode from the config, not root.chrono, which may lag right after setMode().
@@ -118,6 +126,9 @@ PlasmoidItem {
         if (chrono) {
             if (root.running) { st = 1; stamp = root.runStartTime - root.elapsedMs }
             else if (root.elapsedMs > 0) { st = 2; stamp = root.elapsedMs }
+        } else if (root.overtime) {
+            if (root.running) { st = 4; stamp = root.endTime }
+            else if (root.overtimeSecs > 0) { st = 5; stamp = root.overtimeSecs }
         } else {
             // 3 = running "until a time" (cannot be paused after the restart either).
             if (root.running) { st = root.untilMode ? 3 : 1; stamp = root.endTime }
@@ -146,6 +157,21 @@ PlasmoidItem {
                 return
             }
         } else {
+            if (st === 4 && now - stamp >= 0 && now - stamp < root.maxStopwatchResumeMs) {
+                root.endTime = stamp
+                root.remaining = 0
+                root.overtimeSecs = Math.floor((now - stamp) / 1000)
+                root.overtime = true
+                root.running = true
+                return
+            }
+            if (st === 5) {
+                root.remaining = 0
+                root.overtimeSecs = Math.round(stamp)
+                root.overtime = true
+                root.paused = true
+                return
+            }
             if ((st === 1 || st === 3) && stamp > now) {
                 root.endTime = stamp
                 root.remaining = Math.ceil((stamp - now) / 1000)
@@ -204,7 +230,9 @@ PlasmoidItem {
     // ===== Formatting =====
     function pad(n) { return n < 10 ? "0" + n : "" + n }
     // Digits: mm:ss, or hh:mm:ss from one hour (always with `withHours`).
+    // Negative (overtime): the same with a minus sign in front.
     function fmt(s, withHours) {
+        if (s < 0) return "−" + root.fmt(-s, withHours)
         var h = Math.floor(s / 3600)
         var m = Math.floor((s % 3600) / 60)
         var sec = s % 60
@@ -239,6 +267,13 @@ PlasmoidItem {
             root.saveRunState()
             return
         }
+        if (root.overtime) {
+            // Paused overtime goes on from the time shown.
+            root.endTime = Date.now() - root.overtimeSecs * 1000
+            root.running = true
+            root.saveRunState()
+            return
+        }
         if (root.remaining <= 0) {
             // A new run of the picked duration (not a resume).
             root.snoozed = false
@@ -258,6 +293,15 @@ PlasmoidItem {
             root.saveRunState()
             return
         }
+        if (root.overtime) {
+            // Pausing overtime also silences the end sound.
+            root.stopSound()
+            root.overtimeSecs = Math.max(0, Math.floor((Date.now() - root.endTime) / 1000))
+            root.running = false
+            root.paused = true
+            root.saveRunState()
+            return
+        }
         var left = Math.max(0, Math.ceil((root.endTime - Date.now()) / 1000))
         root.remaining = left
         root.running = false
@@ -269,8 +313,9 @@ PlasmoidItem {
         }
         root.saveRunState()
     }
-    // An "until a time" countdown cannot be paused (button, menu and middle click).
-    readonly property bool canPause: !(root.running && root.untilMode)
+    // An "until a time" countdown cannot be paused (button, menu and middle click), but its
+    // overtime can.
+    readonly property bool canPause: !(root.running && root.untilMode && !root.overtime)
     function toggle() {
         if (!root.canPause) return
         if (root.running) root.pause()
@@ -283,6 +328,8 @@ PlasmoidItem {
         root.untilMode = false
         root.paused = false
         root.snoozed = false
+        root.overtime = false
+        root.overtimeSecs = 0
         root.endTime = 0
         root.total = root.target
         root.remaining = root.target
@@ -333,16 +380,22 @@ PlasmoidItem {
     // +/- buttons: add (or remove) time to the countdown, running or paused.
     function addSeconds(delta) {
         if (root.chrono) return
-        var base = root.running
+        // Changing the time stops the end sound, like the wheel, Start and Reset.
+        root.stopSound()
+        // Overtime: − has nothing to remove; + leaves it for a new countdown of that time
+        // (still running if it was), not for the few seconds left after the subtraction.
+        var wasOvertime = root.overtime
+        if (wasOvertime && delta <= 0) return
+        root.overtime = false
+        root.overtimeSecs = 0
+        var base = wasOvertime ? 0 : root.running
             ? Math.max(0, Math.ceil((root.endTime - Date.now()) / 1000))
             : root.remaining
         var v = Math.max(0, base + delta)
-        // Changing the time stops the end sound, like the wheel, Start and Reset.
-        root.stopSound()
         // From 00:00 (stopped), + starts a new run of that time, like the "+1 min"
         // notification button: full ring, and its end notification says that time, not
         // the picked duration (Reset still goes back to the picked duration).
-        if (!root.running && base <= 0 && v > 0) {
+        if ((wasOvertime || !root.running) && base <= 0 && v > 0) {
             root.total = v
             root.snoozed = true
             root.untilMode = false
@@ -374,7 +427,7 @@ PlasmoidItem {
     // 1 s .. 99:59:59. Only on a stopped countdown, and if not turned off in the settings
     // (then the wheel is not taken at all: it goes back to Plasma).
     readonly property bool wheelEnabled: Plasmoid.configuration.wheelChangesDigits
-        && !root.chrono && !root.running
+        && !root.chrono && !root.running && !root.overtime
     readonly property int maxSeconds: 99 * 3600 + 59 * 60 + 59
     function wheelChange(unit, steps) {
         if (!root.wheelEnabled) return
@@ -486,7 +539,7 @@ PlasmoidItem {
         iconName: "chronometer"
         // Buttons in the end notification. They do nothing if a countdown is running or
         // paused, nor in stopwatch mode (an old notification must not change what was
-        // started since).
+        // started since). They do work during overtime.
         actions: [
             NotificationAction {
                 label: "+" + root.fmtLong(60)
@@ -498,10 +551,14 @@ PlasmoidItem {
             }
         ]
     }
+    readonly property bool canRelaunch: !root.chrono
+        && (root.overtime || (!root.running && !root.paused))
     // "+1 min": a one-minute countdown, started at once. Reset still goes back to the
     // picked duration.
     function snoozeOneMinute() {
-        if (root.running || root.paused || root.chrono) return
+        if (!root.canRelaunch) return
+        root.overtime = false
+        root.overtimeSecs = 0
         root.total = 60
         root.remaining = 60
         root.start()
@@ -509,7 +566,7 @@ PlasmoidItem {
     }
     // "Restart": the picked duration again, from the start.
     function restartCountdown() {
-        if (root.running || root.paused || root.chrono) return
+        if (!root.canRelaunch) return
         root.reset()
         root.start()
     }
@@ -526,7 +583,16 @@ PlasmoidItem {
                 return
             }
             var left = (root.endTime - Date.now()) / 1000
-            if (left <= 0) {
+            if (root.overtime) {
+                root.overtimeSecs = Math.max(0, Math.floor(-left))
+            } else if (left <= 0 && Plasmoid.configuration.overtimeEnabled) {
+                // Same end (sound, notification), but the count goes on below zero.
+                root.remaining = 0
+                root.overtimeSecs = Math.floor(-left)
+                root.overtime = true
+                root.saveRunState()
+                root.onFinished()
+            } else if (left <= 0) {
                 root.remaining = 0
                 root.running = false
                 root.endTime = 0
@@ -953,7 +1019,12 @@ PlasmoidItem {
         // widget's top-left corner). Reserving the width instead was not picked up by
         // Plasma when the widget is first placed.
         property bool alwaysHours: false
-        text: root.fmt(root.shown, digits.alwaysHours)
+        // Overtime: no hours before one hour ("−00:42"), in the width of "00:00:00", so the
+        // minus sign does not widen the widget either.
+        text: root.fmt(root.shown, digits.alwaysHours && !root.overtime)
+        Layout.minimumWidth: digits.alwaysHours && root.overtime
+            ? Math.ceil(dfm.advanceWidth("00:00:00")) : 0
+        horizontalAlignment: Text.AlignHCenter
         font.family: root.digitsFamily
         font.features: root.digitsFeatures
         color: root.digitsColor
@@ -1070,7 +1141,7 @@ PlasmoidItem {
     // A running countdown also says when it ends ("Ends at 15:30"); a stopped one, that the
     // wheel changes its digits.
     toolTipSubText: root.fmt(root.shown)
-        + (root.running && !root.chrono ? "\n" + lang.tr("endsAt", root.fmtClock(root.endTime)) : "")
+        + (root.running && !root.chrono && !root.overtime ? "\n" + lang.tr("endsAt", root.fmtClock(root.endTime)) : "")
         + (root.wheelHintShown ? "\n" + lang.t("wheelHint") : "")
     // Plasma shows this tooltip over the panel applet only (none on the desktop, checked by
     // hand). There, the wheel only works in a horizontal panel that shows the time (same

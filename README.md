@@ -31,7 +31,8 @@ time fits the panel it sits in.
   adjustable size, optional **+/−** buttons for the countdown
 - **Warning color** near the end of a countdown (configurable threshold)
 - **End of countdown**: the bundled beep (repeatable N times, or off) or a **custom sound**, plus
-  an optional **desktop notification** with **+1 min** and **Restart** buttons
+  an optional **desktop notification** with **+1 min** and **Restart** buttons.
+  It can also **keep counting after zero** (`−00:42`, off by default)
 - **26 languages** (all official EU languages + Russian + Ukrainian)
 
 ## Screenshots
