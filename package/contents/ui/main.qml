@@ -349,8 +349,9 @@ PlasmoidItem {
     function setMode(m) {
         if (Plasmoid.configuration.timerMode !== m) Plasmoid.configuration.timerMode = m
     }
-    // Menu: a countdown duration. Switches to the countdown, ready to start (not started),
-    // and remembers the duration for the next session.
+    // Menu: a countdown duration, started at once like the other entries ("Until a time…",
+    // "Start stopwatch"), and remembered for the next session. Written without start(), which
+    // relies on root.chrono: it may update only after the mode change is processed.
     function chooseDuration(s, name) {
         root.setMode(0)
         root.reset()
@@ -361,6 +362,9 @@ PlasmoidItem {
         root.targetName = name ? name : ""
         Plasmoid.configuration.lastDuration = s
         Plasmoid.configuration.lastDurationName = root.targetName
+        root.endTime = Date.now() + s * 1000
+        root.running = true
+        root.saveRunState()
     }
     // Menu: count down to a clock time (epoch ms), started at once. The picked duration
     // (target, lastDuration) is left alone: Reset goes back to it.

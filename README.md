@@ -9,8 +9,8 @@ time fits the panel it sits in.
 
 ## Features
 
-- **Countdown and stopwatch** in the same widget: pick a duration or start the stopwatch from
-  the right-click menu, or by clicking the digits while stopped
+- **Countdown and stopwatch** in the same widget: pick a duration (it starts at once) or
+  start the stopwatch from the right-click menu, or by clicking the digits while stopped
 - **Adjustable font** — size, family and color of the digits
 - **Start / Pause / Reset**, clock-based (accurate, survives system sleep); Reset always goes
   back to the chosen duration (countdown) or to zero (stopwatch). A **middle click** on the

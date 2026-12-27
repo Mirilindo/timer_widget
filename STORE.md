@@ -71,6 +71,8 @@ du bureau ou du panneau et ajoutez-le de nouveau (les réglages repartent des no
   ago it ended. Off by default, on the *End of countdown* page. The sound and the notification
   still come at zero; Pause freezes the time, Reset goes back to your duration, and + starts a
   new countdown of that time.
+- Changed: picking a duration in the menu, or with "Other duration…", now starts it at once.
+  To prepare a countdown without starting it, use Reset, then the wheel or the + and − buttons.
 - Fixed: in "Until a time…", typing now replaces the number shown. Before, the typed digits were
   refused or added to the proposed time, so the countdown could start for another time than the
   one typed. The boxes of "Other duration…" work the same way.
@@ -88,6 +90,9 @@ du bureau ou du panneau et ajoutez-le de nouveau (les réglages repartent des no
   quand il est terminé. Désactivé par défaut, dans la page *End of countdown*. Le son et la
   notification arrivent toujours à zéro ; Pause fige le temps, Réinitialiser revient à votre
   durée, et + lance un nouveau décompte de ce temps.
+- Modifié : choisir une durée dans le menu, ou avec « Autre durée… », la lance maintenant
+  aussitôt. Pour préparer un minuteur sans le lancer, utilisez Réinitialiser, puis la molette ou
+  les boutons + et −.
 - Corrigé : dans « Jusqu'à une heure… », la frappe remplace maintenant le nombre affiché. Avant,
   les chiffres tapés étaient refusés ou ajoutés à l'heure proposée : le décompte pouvait partir
   pour une autre heure que celle tapée. Les cases de « Autre durée… » marchent de la même façon.
